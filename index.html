@@ -1,0 +1,2835 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#5b21b6">
+
+<!-- iOS Home Screen Icon -->
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WishCraft">
+
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WishCraft Studio — Animated Greeting Cards, GIF89a, 16 SVGs & 720 Themes</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #0b1120;
+      --surface-elev: #273449;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --indigo: #6366f1;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --serif-font: Georgia, "Times New Roman", "Palatino Linotype", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--ui-font);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    button, .btn {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      min-height: 42px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elev);
+      color: var(--text);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover, .btn:hover { background: #334155; border-color: #475569; }
+    button:active, .btn:active { transform: scale(0.97); }
+    button:disabled, .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover { filter: brightness(1.08); background: linear-gradient(135deg, #2563eb, #3b82f6); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #0f172a;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+    .btn-accent:hover { filter: brightness(1.08); background: linear-gradient(135deg, #d97706, #f59e0b); }
+
+    .btn-emerald { background: linear-gradient(135deg, #059669, #10b981); color: #fff; border-color: transparent; }
+    .btn-emerald:hover { filter: brightness(1.08); background: linear-gradient(135deg, #059669, #10b981); }
+
+    .btn-danger {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.4);
+      background: rgba(244, 63, 94, 0.12);
+    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.22); }
+
+    .btn-sm { min-height: 36px; padding: 0 11px; font-size: 12.5px; border-radius: 9px; }
+    .btn-xs { min-height: 30px; padding: 0 9px; font-size: 11.5px; border-radius: 8px; }
+
+    input[type="text"], input[type="date"], input[type="search"], select, textarea {
+      width: 100%;
+      min-height: 42px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+    textarea { min-height: 82px; resize: vertical; line-height: 1.45; }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #f59e0b, #f43f5e, #3b82f6);
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 900; font-size: 18px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .brand-title { font-weight: 800; font-size: 16px; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .nav-tabs {
+      display: flex; gap: 4px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 4px; border-radius: 12px;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-tab {
+      min-height: 36px; padding: 0 12px; border: none; background: transparent;
+      color: var(--muted); font-size: 13px; font-weight: 600; border-radius: 9px; white-space: nowrap;
+    }
+    .nav-tab:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+    .nav-tab.active { background: var(--primary); color: #fff; }
+
+    .mobile-nav {
+      display: none;
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: rgba(11, 17, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+    }
+    .mob-tab {
+      min-height: 48px; flex: 1; flex-direction: column; gap: 2px;
+      padding: 4px 2px; border: none; background: transparent;
+      color: var(--muted); font-size: 10px; font-weight: 700; border-radius: 8px;
+    }
+    .mob-tab.active { color: #fde68a; background: rgba(245, 158, 11, 0.14); }
+
+    @media (max-width: 980px) {
+      .nav-tabs { display: none; }
+      .mobile-nav { display: flex; }
+      main { padding-bottom: 92px !important; }
+      .brand-sub { display: none; }
+    }
+
+    main { max-width: 1460px; margin: 0 auto; padding: 14px 12px 44px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.16s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 16px;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(310px, 440px) 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .studio-grid { grid-template-columns: 1fr; }
+      .stage-sticky { position: static !important; order: -1; }
+    }
+    .stage-sticky { position: sticky; top: 74px; }
+
+    .field-group { margin-bottom: 12px; }
+    .field-label {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); margin-bottom: 5px;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 440px) { .row-2 { grid-template-columns: 1fr; } }
+
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      min-height: 34px; padding: 0 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 600;
+      background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
+    }
+    .chip:hover { border-color: #64748b; }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #0f172a; }
+
+    /* Live Unified Canvas Stage */
+    .stage-box {
+      background: radial-gradient(circle at 50% 0%, #1e293b, #0b1120);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .card-frame {
+      position: relative; width: 100%; max-width: 400px;
+      aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #064e3b;
+    }
+    .card-frame.ratio-1-1 { aspect-ratio: 1 / 1; max-width: 420px; }
+    .card-frame.ratio-16-9 { aspect-ratio: 16 / 9; max-width: 560px; }
+    #liveCardCanvas { width: 100%; height: 100%; display: block; }
+
+    .quick-save-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+    }
+    @media (max-width: 480px) { .quick-save-strip { grid-template-columns: 1fr; } }
+
+    .motif-preview-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border); margin-top: 6px;
+    }
+    .motif-mini {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px;
+      background: #1e293b; border: 1px solid var(--border); padding: 2px;
+    }
+    .motif-mini svg { width: 100%; height: 100%; }
+
+    /* Grids */
+    .svg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .svg-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .svg-stage {
+      aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+      padding: 14px; background: #0b1120;
+    }
+    .svg-stage.light { background: #f1f5f9; }
+    .svg-stage svg { width: 108px; height: 108px; }
+    .svg-meta { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+
+    .themes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 10px; }
+    .theme-tile {
+      border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+      overflow: hidden; cursor: pointer; position: relative;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .theme-tile:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .theme-swatch {
+      aspect-ratio: 3/4; padding: 10px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; position: relative;
+    }
+    .theme-swatch .t-svg { width: 52px; height: 52px; margin-bottom: 6px; position: relative; z-index: 1; }
+    .theme-swatch .t-svg svg { width: 100%; height: 100%; }
+    .theme-fav-btn {
+      position: absolute; top: 6px; right: 6px; z-index: 3;
+      min-height: 28px; width: 28px; padding: 0; border-radius: 50%;
+      background: rgba(15,23,42,0.7); border: 1px solid rgba(255,255,255,0.2); font-size: 13px;
+    }
+    .theme-meta { padding: 8px; font-size: 12px; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 2px 8px;
+      border-radius: 999px; font-size: 10.5px; font-weight: 700;
+      background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border);
+    }
+    .badge-diwali { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: #f59e0b; }
+    .badge-fest { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: #10b981; }
+    .badge-core { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border-color: #6366f1; }
+    .badge-today { background: rgba(245, 158, 11, 0.25); color: #fde68a; border-color: #f59e0b; }
+    .badge-soon { background: rgba(59, 130, 246, 0.22); color: #93c5fd; border-color: #3b82f6; }
+
+    /* Calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-day {
+      min-height: 54px; border: 1px solid var(--border); border-radius: 9px;
+      background: var(--surface-alt); padding: 5px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+    }
+    .cal-day.selected { background: rgba(245, 158, 11, 0.18); border-color: var(--accent); }
+    .cal-dots { display: flex; flex-wrap: wrap; gap: 3px; }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+
+    /* Collage tray */
+    .thumb-tray { display: flex; gap: 8px; overflow-x: auto; padding: 6px 2px 10px; }
+    .thumb-item {
+      flex-shrink: 0; width: 112px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--surface-alt); padding: 5px;
+      display: flex; flex-direction: column; gap: 5px;
+    }
+    .thumb-item img { width: 100%; height: 68px; object-fit: cover; border-radius: 6px; background: #000; }
+    .thumb-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+    .thumb-actions button { min-height: 28px; padding: 0; font-size: 12px; border-radius: 6px; }
+
+    .swatch-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .color-swatch {
+      width: 34px; min-height: 34px; height: 34px; padding: 0;
+      border-radius: 50%; border: 2px solid var(--border);
+    }
+    .color-swatch.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+
+    /* Camera */
+    .camera-box {
+      position: relative; width: 100%; max-width: 520px; aspect-ratio: 4/3;
+      border-radius: 16px; background: #0b1120; border: 1px solid var(--border); overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); margin: 0 auto;
+    }
+    .camera-box video { width: 100%; height: 100%; object-fit: cover; }
+    .cam-countdown {
+      position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+      font-size: 76px; font-weight: 800; color: #fff; background: rgba(0,0,0,0.45); pointer-events: none;
+    }
+    .cam-flash {
+      position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.78);
+      display: none; align-items: center; justify-content: center;
+      padding: 12px; backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: 100%; max-width: 600px; max-height: 92vh; max-height: 92dvh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; box-shadow: var(--shadow-lg); padding: 18px;
+    }
+
+    .fmt-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .fmt-tab {
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 6px;
+      min-height: 54px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .fmt-tab small { font-size: 10px; font-weight: 600; color: var(--muted); }
+    .fmt-tab.active {
+      background: rgba(59, 130, 246, 0.2);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .fmt-tab.active small { color: #93c5fd; }
+
+    .save-preview-stage {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    #savePreviewImg, #savePreviewVideo {
+      max-width: 100%;
+      max-height: 46vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      display: block;
+      margin: 0 auto;
+      -webkit-touch-callout: default !important;
+      user-select: auto !important;
+      -webkit-user-select: auto !important;
+      pointer-events: auto !important;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+      padding: 14px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--surface-elev);
+      overflow: hidden;
+      margin: 10px 0 8px;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f59e0b, #3b82f6, #10b981);
+      transition: width 0.08s linear;
+    }
+
+    .diag-strip {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+      padding: 8px 10px; border-radius: 10px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 10px;
+    }
+    .iframe-notice {
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a; border-radius: 10px; padding: 9px 12px;
+      font-size: 12px; line-height: 1.4; margin-top: 10px;
+    }
+
+    #toastContainer {
+      position: fixed; right: 14px; bottom: 20px; z-index: 90;
+      display: flex; flex-direction: column; gap: 8px;
+      pointer-events: none !important; max-width: 360px;
+    }
+    .toast {
+      background: #0b1120; color: #fff; padding: 11px 14px;
+      border-radius: 12px; font-size: 13px; font-weight: 600;
+      border: 1px solid var(--border); box-shadow: var(--shadow-md);
+    }
+    .toast.success { background: #065f46; border-color: #10b981; }
+    .toast.warn { background: #78350f; border-color: #f59e0b; }
+    .toast.error { background: #881337; border-color: #f43f5e; }
+    @media (max-width: 980px) { #toastContainer { bottom: 78px; left: 10px; right: 10px; max-width: none; } }
+
+    .divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .space-between { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brandHomeBtn">
+        <div class="brand-mark">W</div>
+        <div>
+          <div class="brand-title">WishCraft Studio</div>
+          <div class="brand-sub">GIF89a Animated Export • HD Video • 16 SVGs • 720 Themes</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main Navigation">
+        <button type="button" class="nav-tab active" data-tab="studio">Card Studio</button>
+        <button type="button" class="nav-tab" data-tab="svgs">SVG Gallery (16)</button>
+        <button type="button" class="nav-tab" data-tab="themes">720 Themes</button>
+        <button type="button" class="nav-tab" data-tab="collage">Collage</button>
+        <button type="button" class="nav-tab" data-tab="magic">Magic Snap</button>
+        <button type="button" class="nav-tab" data-tab="vault">Dates Vault</button>
+      </nav>
+
+      <button type="button" class="btn-accent btn-sm" id="headerAddDateBtn">+ Add Date</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: CARD STUDIO -->
+    <section id="tab-studio" class="tab-panel active">
+      <div class="studio-grid">
+        <div class="panel">
+          <div class="space-between" style="margin-bottom:10px;">
+            <h2 style="margin:0;font-size:17px;">Card Editor</h2>
+            <button type="button" class="btn-accent btn-sm" id="btnRandomThemeTop">Random Theme</button>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">Quick Occasions</div>
+            <div class="chips-wrap" id="occasionPresetChips"></div>
+          </div>
+
+          <div class="row-2 field-group">
+            <div>
+              <div class="field-label">Category</div>
+              <select id="studioCategory"></select>
+            </div>
+            <div>
+              <div class="field-label">Occasion Title</div>
+              <input type="text" id="studioOccasion" value="Merry Christmas" placeholder="e.g. Merry Christmas, Happy Diwali" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>Static SVG / Vector Motif</span>
+              <button type="button" class="btn-xs" id="btnResetMotifAuto">Auto</button>
+            </div>
+            <select id="studioMotifOverride"></select>
+            <div class="motif-preview-row">
+              <div class="motif-mini" id="studioMotifMini"></div>
+              <div style="flex:1;min-width:0;">
+                <div id="studioMotifLabel" style="font-weight:700;font-size:13px;">Christmas</div>
+                <div id="studioMotifHint" class="muted" style="font-size:11px;">Diya is strictly for Diwali only</div>
+              </div>
+              <label style="display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;">
+                <input type="checkbox" id="syncPaletteToggle" checked /> Sync
+              </label>
+            </div>
+          </div>
+
+          <div class="row-2 field-group">
+            <div><div class="field-label">To</div><input type="text" id="studioTo" value="Priya" /></div>
+            <div><div class="field-label">From</div><input type="text" id="studioFrom" value="Rahul" /></div>
+          </div>
+
+          <div class="row-2 field-group">
+            <div><div class="field-label">Milestone / Year</div><input type="text" id="studioMilestone" value="2026" /></div>
+            <div><div class="field-label">Date (Optional)</div><input type="date" id="studioDate" /></div>
+          </div>
+
+          <div class="row-2 field-group">
+            <div>
+              <div class="field-label">Tone</div>
+              <select id="studioTone">
+                <option value="Warm">Warm</option>
+                <option value="Funny">Funny</option>
+                <option value="Poetic">Poetic</option>
+                <option value="Formal">Formal</option>
+                <option value="Blessings">Blessings</option>
+              </select>
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button type="button" class="btn-primary" id="btnAutoWish" style="width:100%;">Auto-Write Wish</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">Message</div>
+            <textarea id="studioMessage"></textarea>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row-2 field-group">
+            <div>
+              <div class="field-label">Aspect Ratio</div>
+              <div class="row-3">
+                <button type="button" class="btn-sm ratio-btn btn-primary" data-ratio="3:4">3:4</button>
+                <button type="button" class="btn-sm ratio-btn" data-ratio="1:1">1:1</button>
+                <button type="button" class="btn-sm ratio-btn" data-ratio="16:9">16:9</button>
+              </div>
+            </div>
+            <div>
+              <div class="field-label">Foil Shimmer</div>
+              <button type="button" class="btn-sm" id="btnToggleShimmer" style="width:100%;">Shimmer: ON</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span>Photo / Collage Overlay</span><span id="studioPhotoModeBadge" style="color:var(--accent);">None</span></div>
+            <div class="row-2">
+              <label class="btn btn-sm" style="cursor:pointer;">
+                Upload Photo
+                <input type="file" id="studioPhotoInput" accept="image/*" class="hidden" />
+              </label>
+              <select id="studioPhotoFrame">
+                <option value="circle">Frame: Circle</option>
+                <option value="arch">Frame: Arch</option>
+                <option value="polaroid">Frame: Polaroid</option>
+                <option value="rounded">Frame: Rounded Rect</option>
+              </select>
+            </div>
+            <div class="flex-wrap" style="margin-top:6px;">
+              <button type="button" class="btn-xs" id="btnRemoveStudioPhoto">Remove Photo</button>
+              <button type="button" class="btn-xs" id="btnOpenCollageFromStudio">Build Collage</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>Animation Controls</span>
+              <div style="display:flex;gap:10px;text-transform:none;">
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                  <input type="checkbox" id="animEnabled" checked /> On
+                </label>
+                <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                  <input type="checkbox" id="animAutoDetect" checked /> Auto
+                </label>
+              </div>
+            </div>
+            <select id="animPrimary" style="margin-bottom:8px;">
+              <option value="christmas-snow">Christmas Snow & Crystal Stars</option>
+              <option value="diwali-crackers">Diwali Crackers & Corner Diyas</option>
+              <option value="holi-colours">Holi Gulal Clouds & Rings</option>
+              <option value="flowers-petals">Anniversary Rose Petals & Blooms</option>
+              <option value="indian-flag">Indian Flag (Tiranga) & Petals</option>
+              <option value="balloons-cake">Birthday Balloons & Mini Cakes</option>
+              <option value="newyear-crackers-date">New Year Fireworks & Flipping Year</option>
+              <option value="rakshabandhan">Raksha Bandhan Marigold & Shimmer</option>
+              <option value="eid">Eid Crescents & Golden Lanterns</option>
+              <option value="shivratri">Maha Shivratri Sacred Aura</option>
+              <option value="ramnavami">Ram Navami Golden Sun Rays</option>
+              <option value="janmashtami">Janmashtami Peacock Feathers</option>
+              <option value="karwachauth">Karwa Chauth Moonlight & Petals</option>
+              <option value="chhath">Chhath Puja Sunrise Ripples</option>
+              <option value="sparkles">Universal Foil Starlight</option>
+            </select>
+            <div class="row-2" style="margin-bottom:8px;">
+              <div>
+                <div class="field-label"><span>Intensity</span><span id="animIntensityVal">1.0x</span></div>
+                <input type="range" id="animIntensity" min="0.3" max="2.0" step="0.1" value="1.0" style="padding:0;min-height:24px;" />
+              </div>
+              <div>
+                <div class="field-label"><span>Speed</span><span id="animSpeedVal">1.0x</span></div>
+                <input type="range" id="animSpeed" min="0.5" max="2.0" step="0.1" value="1.0" style="padding:0;min-height:24px;" />
+              </div>
+            </div>
+            <div class="row-3">
+              <button type="button" class="btn-sm" id="btnAnimPlayPause">Pause</button>
+              <button type="button" class="btn-sm btn-accent" id="btnAnimReplay">Replay Burst</button>
+              <button type="button" class="btn-sm" id="btnAnimCombo">Sparkle: Off</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Unified Live Stage -->
+        <div class="panel stage-sticky">
+          <div class="space-between" style="margin-bottom:8px;">
+            <div>
+              <div id="activeThemeTitle" style="font-weight:800;font-size:15px;">Christmas Palette</div>
+              <div id="activeThemeMeta" class="muted" style="font-size:12px;">Festivals • Christmas • Animated</div>
+            </div>
+            <div class="flex-wrap">
+              <button type="button" class="btn-xs" id="btnPrevTheme">‹ Prev</button>
+              <button type="button" class="btn-xs" id="btnNextTheme">Next ›</button>
+            </div>
+          </div>
+
+          <div class="stage-box">
+            <div class="card-frame" id="cardFrame">
+              <canvas id="liveCardCanvas"></canvas>
+            </div>
+          </div>
+
+          <!-- Quick Save Strip (Animations Preserved!) -->
+          <div class="quick-save-strip">
+            <button type="button" class="btn-accent btn-sm" id="btnQuickSaveGif">Save Animated GIF</button>
+            <button type="button" class="btn-primary btn-sm" id="btnQuickSaveVideo">Save Video</button>
+            <button type="button" class="btn-sm" id="btnQuickSavePng">Save Static PNG</button>
+          </div>
+
+          <div class="flex-wrap" style="justify-content:center;margin-top:10px;">
+            <button type="button" class="btn-primary" id="btnSaveShareCard">Save & Share Card</button>
+            <button type="button" class="btn-sm" id="btnExportSvg">Static SVG</button>
+            <button type="button" class="btn-emerald btn-sm" id="btnShareWhatsapp">WhatsApp</button>
+            <button type="button" class="btn-sm" id="btnCopyWish">Copy Text</button>
+            <button type="button" class="btn-sm" id="btnSaveToVault">Save Date</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SVG GALLERY -->
+    <section id="tab-svgs" class="tab-panel">
+      <div class="panel" style="margin-bottom:14px;">
+        <div class="space-between" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;font-size:19px;">Static SVG Gallery (16 Motifs)</h2>
+            <p class="muted" style="margin:4px 0 0;">Each SVG has a matching pure Canvas 2D renderer. <strong>Diya is strictly for Diwali only.</strong></p>
+          </div>
+          <div class="flex-wrap">
+            <button type="button" class="btn-sm" id="btnSvgBgToggle">BG: Dark</button>
+          </div>
+        </div>
+        <div class="chips-wrap" id="svgFilterPills">
+          <button type="button" class="chip active" data-svg-filter="All">All (16)</button>
+          <button type="button" class="chip" data-svg-filter="Festivals">Festivals (11)</button>
+          <button type="button" class="chip" data-svg-filter="Core">Core (5)</button>
+        </div>
+      </div>
+      <div class="svg-grid" id="svgGalleryGrid"></div>
+    </section>
+
+    <!-- TAB 3: 720 THEMES -->
+    <section id="tab-themes" class="tab-panel">
+      <div class="panel" style="margin-bottom:14px;">
+        <div class="space-between" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;font-size:19px;">720 Procedural Themes</h2>
+            <p class="muted" style="margin:4px 0 0;">120 distinct themes per category × 6 categories. Star favorites to filter quickly.</p>
+          </div>
+          <div class="flex-wrap">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="explorerOnlyFavs" /> Favorites only
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
+              <input type="checkbox" id="explorerUseActiveMotif" /> Active motif
+            </label>
+          </div>
+        </div>
+        <div class="chips-wrap" id="themeCatPills" style="margin-bottom:8px;"></div>
+        <input type="search" id="themeSearchInput" placeholder="Search 720 themes..." />
+      </div>
+      <div class="themes-grid" id="themesGrid"></div>
+      <div class="panel space-between" style="margin-top:12px;">
+        <span id="themesPageInfo" class="muted"></span>
+        <div class="flex-wrap">
+          <button type="button" class="btn-sm" id="btnThemesPrev">‹ Prev</button>
+          <button type="button" class="btn-sm btn-primary" id="btnThemesNext">Next ›</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: COLLAGE -->
+    <section id="tab-collage" class="tab-panel">
+      <div class="studio-grid">
+        <div class="panel">
+          <h2 style="margin:0 0 4px;font-size:18px;">Multi-Photo Collage (9 Layouts)</h2>
+          <p class="muted" style="margin:0 0 12px;">Upload 1–6+ photos or click Try Sample Collage.</p>
+
+          <div class="row-2 field-group">
+            <label class="btn btn-primary" style="cursor:pointer;">
+              Upload Photos
+              <input type="file" id="collageFileInput" accept="image/*" multiple class="hidden" />
+            </label>
+            <button type="button" class="btn-accent" id="btnSampleCollage">Try Sample Collage</button>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">Layout</div>
+            <select id="collageLayoutSelect">
+              <option value="single">Single Hero</option>
+              <option value="split-v">2-Split Vertical</option>
+              <option value="split-h">2-Split Horizontal</option>
+              <option value="trio">3-Trio</option>
+              <option value="grid-4" selected>4-Grid (2×2)</option>
+              <option value="mosaic-5">5-Mosaic</option>
+              <option value="grid-6">6-Grid (3×2)</option>
+              <option value="polaroid">Polaroid Scatter</option>
+              <option value="filmstrip">Filmstrip</option>
+            </select>
+          </div>
+
+          <div class="row-3 field-group">
+            <div><div class="field-label">Gap</div><input type="range" id="collageGap" min="0" max="24" value="10" style="padding:0;min-height:24px;" /></div>
+            <div><div class="field-label">Border</div><input type="range" id="collageBorder" min="0" max="18" value="10" style="padding:0;min-height:24px;" /></div>
+            <div><div class="field-label">Radius</div><input type="range" id="collageRadius" min="0" max="28" value="12" style="padding:0;min-height:24px;" /></div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">Border Color</div>
+            <div class="swatch-row" id="collageSwatches">
+              <button type="button" class="color-swatch active" data-color="#ffffff" style="background:#ffffff;"></button>
+              <button type="button" class="color-swatch" data-color="#f6efe2" style="background:#f6efe2;"></button>
+              <button type="button" class="color-swatch" data-color="#b45309" style="background:#b45309;"></button>
+              <button type="button" class="color-swatch" data-color="#0f172a" style="background:#0f172a;"></button>
+              <button type="button" class="color-swatch" data-color="#be123c" style="background:#be123c;"></button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>Caption</span>
+              <label style="display:inline-flex;align-items:center;gap:4px;text-transform:none;cursor:pointer;">
+                <input type="checkbox" id="collageShowCaption" checked /> Show
+              </label>
+            </div>
+            <input type="text" id="collageCaptionInput" value="Best Memories Together" />
+          </div>
+
+          <div class="divider"></div>
+          <div class="space-between" style="margin-bottom:6px;">
+            <span class="field-label" style="margin:0;">Photos (<span id="collageCount">0</span>)</span>
+            <button type="button" class="btn-xs btn-danger" id="btnClearCollage">Clear All</button>
+          </div>
+          <div class="thumb-tray" id="collageThumbTray"></div>
+        </div>
+
+        <div class="panel" style="text-align:center;">
+          <div class="stage-box">
+            <canvas id="collageCanvas" width="900" height="675" style="max-width:100%;height:auto;border-radius:14px;box-shadow:var(--shadow-md);background:#fff;"></canvas>
+          </div>
+          <div class="flex-wrap" style="justify-content:center;margin-top:12px;">
+            <button type="button" class="btn-primary" id="btnUseCollageInStudio">Use in Card Studio</button>
+            <button type="button" class="btn-accent" id="btnSaveShareCollage">Save / Share Collage</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: MAGIC SNAP -->
+    <section id="tab-magic" class="tab-panel">
+      <div class="panel" style="max-width:780px;margin:0 auto;">
+        <h2 style="margin:0 0 4px;font-size:19px;">Magic Snap — Instant Photo & Occasion Card</h2>
+        <p class="muted" style="margin:0 0 12px;">Snap or upload photos, mention the occasion, and jump straight to an animated card matched to your photo colors.</p>
+
+        <div class="camera-box">
+          <video id="magicVideo" autoplay playsinline muted class="hidden"></video>
+          <div id="magicCamPlaceholder" style="text-align:center;padding:20px;">
+            <div style="font-size:38px;margin-bottom:6px;">📷</div>
+            <div style="font-weight:700;">Camera Viewfinder</div>
+            <div style="font-size:12px;opacity:0.8;">Use Start Camera or Upload / Take Photo below</div>
+          </div>
+          <div class="cam-countdown" id="magicCountdown">3</div>
+          <div class="cam-flash" id="magicFlash"></div>
+        </div>
+
+        <div class="flex-wrap" style="justify-content:center;margin:12px 0;">
+          <button type="button" id="btnMagicStartCam">Start Camera</button>
+          <button type="button" id="btnMagicFlipCam">Flip</button>
+          <button type="button" class="btn-primary" id="btnMagicSnap3s">3s Shutter</button>
+          <button type="button" id="btnMagicStopCam">Stop</button>
+          <label class="btn btn-accent" style="cursor:pointer;">
+            Upload / Take Photo
+            <input type="file" id="magicFileInput" accept="image/*" capture="environment" multiple class="hidden" />
+          </label>
+        </div>
+
+        <div id="magicStrip" class="thumb-tray" style="justify-content:center;"></div>
+        <div class="divider"></div>
+
+        <div class="field-group">
+          <div class="field-label">Occasion Prompt (Multi-select chips supported)</div>
+          <input type="text" id="magicPrompt" value="Merry Christmas to Priya from Rahul" placeholder="e.g. Happy 30th Birthday to Aarav from Mom" />
+          <div class="chips-wrap" id="magicQuickChips" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="row-2">
+          <button type="button" class="btn-primary" id="btnMagicCreateCard" style="min-height:48px;">Create Magic Card</button>
+          <button type="button" class="btn-accent" id="btnMagicCreateAndGif" style="min-height:48px;">Create & Save Animated GIF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: DATES VAULT & AUTO QUEUE -->
+    <section id="tab-vault" class="tab-panel">
+      <div class="panel" style="margin-bottom:14px;">
+        <div class="space-between" style="margin-bottom:10px;">
+          <div>
+            <h2 style="margin:0;font-size:19px;">Dates Vault, Calendar & Auto Queue</h2>
+            <p class="muted" style="margin:4px 0 0;">Store recurring dates with live countdowns, milestone calc, `.ics` reminders, and non-repeating theme queue.</p>
+          </div>
+          <div class="flex-wrap">
+            <button type="button" class="btn-primary btn-sm" id="btnVaultAdd">+ Add Date</button>
+            <button type="button" class="btn-sm" id="btnVaultNotif">Notifications</button>
+            <button type="button" class="btn-sm" id="btnVaultJsonModal">JSON Backup</button>
+          </div>
+        </div>
+        <div class="row-3">
+          <input type="search" id="vaultSearch" placeholder="Search saved dates..." />
+          <select id="vaultCategoryFilter"></select>
+          <div class="row-3">
+            <button type="button" class="btn-sm btn-primary" id="btnVaultListView">List</button>
+            <button type="button" class="btn-sm" id="btnVaultCalView">Calendar</button>
+            <button type="button" class="btn-sm" id="btnVaultQueueView">Queue</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vaultListWrap" class="cards-grid"></div>
+
+      <div id="vaultCalWrap" class="hidden">
+        <div class="panel">
+          <div class="space-between" style="margin-bottom:10px;">
+            <button type="button" class="btn-sm" id="btnCalPrev">‹ Prev</button>
+            <h3 id="calMonthLabel" style="margin:0;font-size:16px;"></h3>
+            <button type="button" class="btn-sm" id="btnCalNext">Next ›</button>
+          </div>
+          <div class="cal-grid" style="margin-bottom:6px;font-size:11px;font-weight:700;color:var(--muted);text-align:center;">
+            <div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="divider"></div>
+          <h4 id="calSelectedLabel" style="margin:0 0 8px;">Select a day</h4>
+          <div id="calSelectedEvents" class="cards-grid"></div>
+        </div>
+      </div>
+
+      <div id="vaultQueueWrap" class="hidden">
+        <div class="panel space-between" style="margin-bottom:12px;">
+          <div class="chips-wrap" id="queueWindowPills">
+            <button type="button" class="chip" data-days="7">Next 7 Days</button>
+            <button type="button" class="chip active" data-days="30">Next 30 Days</button>
+            <button type="button" class="chip" data-days="365">Next Year</button>
+          </div>
+          <button type="button" class="btn-accent btn-sm" id="btnQueueExportAllIcs">Export All .ics</button>
+        </div>
+        <div id="queueGrid" class="cards-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="mobile-nav" aria-label="Mobile Navigation">
+    <button type="button" class="mob-tab active" data-tab="studio"><span>🎨</span><span>Studio</span></button>
+    <button type="button" class="mob-tab" data-tab="svgs"><span>✨</span><span>SVGs</span></button>
+    <button type="button" class="mob-tab" data-tab="themes"><span>🗂</span><span>Themes</span></button>
+    <button type="button" class="mob-tab" data-tab="collage"><span>🖼</span><span>Collage</span></button>
+    <button type="button" class="mob-tab" data-tab="magic"><span>📸</span><span>Snap</span></button>
+    <button type="button" class="mob-tab" data-tab="vault"><span>📅</span><span>Vault</span></button>
+  </nav>
+
+  <!-- UPGRADED #saveModal (GIF89a + HD Video + Static PNG w/ Animation Toggle) -->
+  <div class="modal-backdrop" id="saveModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h3 style="margin:0;font-size:18px;">Save & Share Card</h3>
+        <button type="button" class="btn-xs" id="btnCloseSaveModal">✕</button>
+      </div>
+
+      <!-- 3 Format Tabs -->
+      <div class="fmt-tabs" id="saveFormatTabs">
+        <button type="button" class="fmt-tab active" data-fmt="gif">
+          <span>Animated GIF</span>
+          <small>Best for WhatsApp & Photos</small>
+        </button>
+        <button type="button" class="fmt-tab" data-fmt="video">
+          <span>Video (MP4/WebM)</span>
+          <small>HD 30fps Loop</small>
+        </button>
+        <button type="button" class="fmt-tab" data-fmt="png">
+          <span>Static PNG</span>
+          <small>High-Res Still</small>
+        </button>
+      </div>
+
+      <!-- Format-specific options -->
+      <div class="space-between" style="margin-bottom:10px;" id="saveOptionsRow">
+        <div class="chips-wrap" id="gifQualityWrap">
+          <button type="button" class="chip active" data-gif-q="balanced">Balanced (24f • 2.4s)</button>
+          <button type="button" class="chip" data-gif-q="crisp">Crisp (30f • 2.4s)</button>
+        </div>
+        <label class="hidden" id="pngAnimToggleWrap" style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;cursor:pointer;">
+          <input type="checkbox" id="pngBakeAnim" checked /> Bake live animation frame into image
+        </label>
+        <span class="muted hidden" id="videoOptionsHint">HD 30fps • ~4s seamless loop • 2.5 Mbps</span>
+      </div>
+
+      <!-- Preview / Progress Stage -->
+      <div class="save-preview-stage">
+        <div class="progress-wrap hidden" id="saveProgressWrap">
+          <div id="saveProgressLabel" style="font-weight:700;font-size:13.5px;">Encoding frame 1 / 24...</div>
+          <div class="progress-bar"><div class="progress-fill" id="saveProgressFill"></div></div>
+          <button type="button" class="btn-xs btn-danger" id="btnCancelEncode">Cancel</button>
+        </div>
+
+        <img id="savePreviewImg" class="hidden" alt="Animated Greeting Card Preview — Long-press to save" src="" />
+        <video id="savePreviewVideo" class="hidden" autoplay loop muted playsinline controls></video>
+        <div id="saveFallbackMsg" class="hidden muted" style="text-align:center;padding:18px;max-width:380px;"></div>
+      </div>
+
+      <p class="muted" id="saveLongPressHint" style="text-align:center;margin:8px 0 10px;font-size:12px;">
+        <strong>iPhone / Android tip:</strong> Long-press the animated GIF above and tap <strong>Save Image</strong> to keep the animation moving!
+      </p>
+
+      <div class="row-2" style="margin-bottom:8px;">
+        <button type="button" class="btn-primary" id="btnSaveNativeShare">Share / Save to Photos</button>
+        <button type="button" class="btn-accent" id="btnSaveDirectDl">Download File</button>
+      </div>
+      <div class="row-2">
+        <button type="button" class="btn-sm" id="btnSaveCopyTip">Copy Help Tip</button>
+        <button type="button" class="btn-sm" id="btnSaveOpenTab">Open in New Tab</button>
+      </div>
+
+      <div class="iframe-notice hidden" id="saveIframeNotice">
+        <strong>Preview Mode Detected:</strong> Embedded previews can restrict direct downloads. Use <strong>Share / Save to Photos</strong>, <strong>long-press the animated preview above</strong>, or open this file standalone.
+      </div>
+
+      <div class="diag-strip" id="saveDiagStrip">Ready</div>
+    </div>
+  </div>
+
+  <!-- TEXT / CODE / SVG / ICS / JSON EXPORT MODAL -->
+  <div class="modal-backdrop" id="textExportModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="space-between" style="margin-bottom:8px;">
+        <h3 id="textExportTitle" style="margin:0;">Export</h3>
+        <button type="button" class="btn-xs" id="btnCloseTextModal">✕</button>
+      </div>
+      <div id="textExportPreview" style="display:flex;justify-content:center;margin-bottom:8px;"></div>
+      <textarea id="textExportArea" style="min-height:190px;font-family:monospace;font-size:12px;"></textarea>
+      <div class="flex-wrap" style="justify-content:flex-end;margin-top:10px;">
+        <button type="button" class="btn-sm btn-primary" id="btnTextModalImport" style="display:none;">Import JSON</button>
+        <button type="button" class="btn-sm" id="btnTextModalCopy">Copy Text</button>
+        <button type="button" class="btn-sm btn-accent" id="btnTextModalDownload">Download File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENT MODAL -->
+  <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true">
+    <div class="modal-dialog">
+      <div class="space-between" style="margin-bottom:10px;">
+        <h3 style="margin:0;">Add / Edit Occasion</h3>
+        <button type="button" class="btn-xs" id="btnCloseEventModal">✕</button>
+      </div>
+      <form id="eventForm">
+        <input type="hidden" id="evEditId" />
+        <div class="row-2 field-group">
+          <div><div class="field-label">Name (To) *</div><input type="text" id="evName" required /></div>
+          <div><div class="field-label">Relation</div><input type="text" id="evRelation" placeholder="Family, Friend" /></div>
+        </div>
+        <div class="row-2 field-group">
+          <div><div class="field-label">Category *</div><select id="evCategory" required></select></div>
+          <div><div class="field-label">Occasion *</div><input type="text" id="evOccasion" required /></div>
+        </div>
+        <div class="row-2 field-group">
+          <div><div class="field-label">Date *</div><input type="date" id="evDate" required /></div>
+          <div><div class="field-label">Motif</div><select id="evMotif"></select></div>
+        </div>
+        <div class="field-group"><div class="field-label">Notes</div><textarea id="evNotes"></textarea></div>
+        <div class="flex-wrap" style="justify-content:flex-end;">
+          <button type="button" id="btnCancelEventModal">Cancel</button>
+          <button type="submit" class="btn-primary">Save Occasion</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      /* ==================== SAFE STORAGE, ENV & HELPERS ==================== */
+      const memStore = {};
+      const safeStorage = {
+        get(k, fb) {
+          try { const r = window.localStorage.getItem(k); return r !== null ? JSON.parse(r) : fb; }
+          catch (e) { return Object.prototype.hasOwnProperty.call(memStore, k) ? memStore[k] : fb; }
+        },
+        set(k, v) {
+          try { window.localStorage.setItem(k, JSON.stringify(v)); }
+          catch (e) { memStore[k] = v; }
+        }
+      };
+
+      function isInIframe() {
+        try { return window.self !== window.top; } catch (e) { return true; }
+      }
+      function toast(msg, type = 'info') {
+        const box = document.getElementById('toastContainer');
+        if (!box) return;
+        const el = document.createElement('div');
+        el.className = 'toast' + (type === 'success' ? ' success' : type === 'warn' ? ' warn' : type === 'error' ? ' error' : '');
+        el.textContent = String(msg);
+        box.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s ease'; setTimeout(() => el.remove(), 260); }, 3400);
+      }
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+      }
+      function copyText(text, okMsg = 'Copied!') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => toast(okMsg, 'success')).catch(() => fallbackCopy(text, okMsg));
+        } else fallbackCopy(text, okMsg);
+      }
+      function fallbackCopy(text, okMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+          toast(okMsg, 'success');
+        } catch (err) { toast(`Copy failed: ${err.message}`, 'error'); }
+      }
+      function dataURLToBlob(dataUrl) {
+        const parts = dataUrl.split(',');
+        const mimeMatch = parts[0].match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+        const bin = atob(parts[1]);
+        const u8 = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        return new Blob([u8], { type: mime });
+      }
+      function uint8ToBase64(bytes) {
+        let bin = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(bin);
+      }
+      function triggerDelayedBlobDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename; a.rel = 'noopener'; a.style.display = 'none';
+        document.body.appendChild(a); a.click();
+        setTimeout(() => { try { a.remove(); URL.revokeObjectURL(url); } catch (e) {} }, 60000);
+      }
+      function loadImage(src) {
+        return new Promise((res) => {
+          if (!src) return res(null);
+          const img = new Image();
+          img.onload = () => res(img);
+          img.onerror = () => res(null);
+          img.src = src;
+        });
+      }
+
+      /* ==================== 100% PURE-JS INLINE GIF89a ENCODER ==================== */
+      /* Median-Cut 256-color quantization + 15-bit LUT + typed-array LZW + NETSCAPE2.0 */
+      function buildMedianCutPalette(samplesRGB, maxColors = 256) {
+        const step = Math.max(1, Math.floor(samplesRGB.length / 24000));
+        const pixels = [];
+        for (let i = 0; i < samplesRGB.length; i += step) {
+          pixels.push(samplesRGB[i]);
+        }
+        if (!pixels.length) return [[0, 0, 0]];
+
+        let boxes = [pixels];
+        while (boxes.length < maxColors) {
+          let splitIdx = -1, maxRange = -1, splitChannel = 0;
+          for (let i = 0; i < boxes.length; i++) {
+            const b = boxes[i];
+            if (b.length < 2) continue;
+            let rMin = 255, rMax = 0, gMin = 255, gMax = 0, bMin = 255, bMax = 0;
+            for (let j = 0; j < b.length; j++) {
+              const p = b[j];
+              const r = (p >> 16) & 255, g = (p >> 8) & 255, bl = p & 255;
+              if (r < rMin) rMin = r; if (r > rMax) rMax = r;
+              if (g < gMin) gMin = g; if (g > gMax) gMax = g;
+              if (bl < bMin) bMin = bl; if (bl > bMax) bMax = bl;
+            }
+            const rr = rMax - rMin, gr = gMax - gMin, br = bMax - bMin;
+            const range = Math.max(rr, gr, br);
+            if (range > maxRange) {
+              maxRange = range; splitIdx = i;
+              splitChannel = rr >= gr && rr >= br ? 0 : (gr >= br ? 1 : 2);
+            }
+          }
+          if (splitIdx === -1 || maxRange === 0) break;
+          const box = boxes.splice(splitIdx, 1)[0];
+          const shift = splitChannel === 0 ? 16 : (splitChannel === 1 ? 8 : 0);
+          box.sort((a, b) => ((a >> shift) & 255) - ((b >> shift) & 255));
+          const mid = box.length >> 1;
+          boxes.push(box.slice(0, mid), box.slice(mid));
+        }
+
+        const pal = boxes.map((b) => {
+          let r = 0, g = 0, bl = 0;
+          for (let i = 0; i < b.length; i++) {
+            r += (b[i] >> 16) & 255;
+            g += (b[i] >> 8) & 255;
+            bl += b[i] & 255;
+          }
+          const n = b.length || 1;
+          return [Math.round(r / n), Math.round(g / n), Math.round(bl / n)];
+        });
+        while (pal.length < 256) pal.push([0, 0, 0]);
+        return pal;
+      }
+
+      function createColorLUT(palette) {
+        const lut = new Int16Array(32768);
+        lut.fill(-1);
+        return function nearest(r, g, b) {
+          const key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+          const cached = lut[key];
+          if (cached !== -1) return cached;
+          let best = 0, bestDist = 1e9;
+          for (let i = 0; i < 256; i++) {
+            const p = palette[i];
+            const dr = r - p[0], dg = g - p[1], db = b - p[2];
+            const d = dr * dr + dg * dg + db * db;
+            if (d < bestDist) { bestDist = d; best = i; if (d === 0) break; }
+          }
+          lut[key] = best;
+          return best;
+        };
+      }
+
+      function lzwEncodeFrame(indexedPixels, minCodeSize = 8) {
+        const clearCode = 1 << minCodeSize; // 256
+        const eoiCode = clearCode + 1;      // 257
+        const maxTable = 4096;
+        const hashSize = 5003;
+        const htab = new Int32Array(hashSize);
+        const codetab = new Int32Array(hashSize);
+
+        const out = [minCodeSize];
+        let sub = new Uint8Array(256);
+        let subLen = 0;
+
+        let curAccum = 0, curBits = 0;
+        let codeSize = minCodeSize + 1;
+        let maxCode = (1 << codeSize) - 1;
+        let freeEnt = eoiCode + 1;
+
+        function flushSub() {
+          if (subLen > 0) {
+            out.push(subLen);
+            for (let i = 0; i < subLen; i++) out.push(sub[i]);
+            subLen = 0;
+          }
+        }
+        function emit(code) {
+          curAccum |= (code << curBits);
+          curBits += codeSize;
+          while (curBits >= 8) {
+            sub[subLen++] = curAccum & 255;
+            if (subLen >= 254) flushSub();
+            curAccum >>= 8;
+            curBits -= 8;
+          }
+        }
+        function clearTable() {
+          htab.fill(-1);
+          freeEnt = eoiCode + 1;
+          codeSize = minCodeSize + 1;
+          maxCode = (1 << codeSize) - 1;
+        }
+
+        clearTable();
+        emit(clearCode);
+        let ent = indexedPixels[0];
+
+        for (let i = 1; i < indexedPixels.length; i++) {
+          const c = indexedPixels[i];
+          const fcode = (c << 12) + ent;
+          let h = (c << 4) ^ ent;
+          if (h >= hashSize) h %= hashSize;
+          let found = false;
+          if (htab[h] === fcode) { ent = codetab[h]; found = true; }
+          else if (htab[h] >= 0) {
+            let disp = h === 0 ? 1 : hashSize - h;
+            while (true) {
+              h -= disp;
+              if (h < 0) h += hashSize;
+              if (htab[h] === fcode) { ent = codetab[h]; found = true; break; }
+              if (htab[h] < 0) break;
+            }
+          }
+          if (!found) {
+            emit(ent);
+            if (freeEnt < maxTable) {
+              if (freeEnt > maxCode) {
+                codeSize++;
+                maxCode = (1 << codeSize) - 1;
+              }
+              codetab[h] = freeEnt++;
+              htab[h] = fcode;
+            } else {
+              emit(clearCode);
+              clearTable();
+            }
+            ent = c;
+          }
+        }
+        emit(ent);
+        emit(eoiCode);
+        if (curBits > 0) {
+          sub[subLen++] = curAccum & 255;
+          if (subLen >= 254) flushSub();
+        }
+        flushSub();
+        out.push(0x00); // Block terminator
+        return out;
+      }
+
+      class InlineGifEncoder {
+        constructor(width, height, palette) {
+          this.w = width;
+          this.h = height;
+          this.bytes = [];
+          // Header GIF89a
+          this.writeStr('GIF89a');
+          // Logical Screen Descriptor
+          this.writeU16(width);
+          this.writeU16(height);
+          this.bytes.push(0xF7, 0x00, 0x00); // Global color table, 8-bit, 256 colors
+          // Global Color Table (256 * 3 bytes)
+          for (let i = 0; i < 256; i++) {
+            const p = palette[i] || [0, 0, 0];
+            this.bytes.push(p[0], p[1], p[2]);
+          }
+          // NETSCAPE2.0 Infinite Loop Application Extension
+          this.bytes.push(0x21, 0xFF, 0x0B);
+          this.writeStr('NETSCAPE2.0');
+          this.bytes.push(0x03, 0x01, 0x00, 0x00, 0x00);
+        }
+        writeStr(s) { for (let i = 0; i < s.length; i++) this.bytes.push(s.charCodeAt(i)); }
+        writeU16(v) { this.bytes.push(v & 255, (v >> 8) & 255); }
+        addFrame(indexedPixels, delayMs) {
+          const delayCs = Math.max(2, Math.round(delayMs / 10));
+          // Graphic Control Extension (disposal=1, no flicker)
+          this.bytes.push(0x21, 0xF9, 0x04, 0x04);
+          this.writeU16(delayCs);
+          this.bytes.push(0x00, 0x00);
+          // Image Descriptor
+          this.bytes.push(0x2C);
+          this.writeU16(0); this.writeU16(0);
+          this.writeU16(this.w); this.writeU16(this.h);
+          this.bytes.push(0x00);
+          // LZW Image Data
+          const lzw = lzwEncodeFrame(indexedPixels, 8);
+          for (let i = 0; i < lzw.length; i++) this.bytes.push(lzw[i]);
+        }
+        finish() {
+          this.bytes.push(0x3B); // GIF Trailer
+          return new Uint8Array(this.bytes);
+        }
+      }
+
+      /* ==================== 16 DEDICATED STATIC MOTIFS (DIYA = DIWALI ONLY) ==================== */
+      const MOTIF_LIBRARY = {
+        christmas: {
+          key: 'christmas', name: 'Christmas', group: 'Festivals', keywords: 'christmas, xmas, noel, yuletide',
+          palette: { bg1: '#064e3b', bg2: '#14532d', accent: '#facc15', text: '#f8fafc' },
+          anim: 'christmas-snow', badge: 'Festival',
+          svgBody: (p) => `
+            <defs><linearGradient id="${p}pine" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16a34a"/><stop offset="100%" stop-color="#065f46"/></linearGradient></defs>
+            <g stroke="#bae6fd" stroke-width="2" stroke-linecap="round"><path d="M22 30v12M16 36h12M18 32l8 8M26 32l-8 8"/><path d="M98 28v12M92 34h12M94 30l8 8M102 30l-8 8"/></g>
+            <rect x="52" y="88" width="16" height="18" rx="2.5" fill="#78350f"/>
+            <polygon points="60,44 22,90 98,90" fill="url(#${p}pine)"/>
+            <polygon points="60,30 28,68 92,68" fill="url(#${p}pine)"/>
+            <polygon points="60,18 36,48 84,48" fill="url(#${p}pine)"/>
+            <circle cx="48" cy="40" r="4" fill="#e11d48"/><circle cx="71" cy="39" r="3.6" fill="#facc15"/>
+            <circle cx="42" cy="60" r="4.5" fill="#facc15"/><circle cx="62" cy="56" r="4.2" fill="#e11d48"/><circle cx="78" cy="61" r="4" fill="#38bdf8"/>
+            <circle cx="36" cy="82" r="4.5" fill="#e11d48"/><circle cx="56" cy="79" r="4.5" fill="#facc15"/><circle cx="80" cy="82" r="4.5" fill="#e11d48"/>
+            <polygon points="60,4 64,13 74,13 66,19 69,28 60,22 51,28 54,19 46,13 56,13" fill="#fde047"/>`
+        },
+        diwali: {
+          key: 'diwali', name: 'Diwali (Diya Only)', group: 'Festivals', keywords: 'diwali, deepavali, deepawali',
+          palette: { bg1: '#581c2c', bg2: '#7c2d12', accent: '#fbbf24', text: '#fef3c7' },
+          anim: 'diwali-crackers', badge: 'Diwali Only',
+          svgBody: (p) => `
+            <circle cx="60" cy="48" r="42" fill="#f59e0b" opacity="0.24"/>
+            <path d="M60 18 C72 34 74 52 60 62 C46 52 48 34 60 18 Z" fill="#facc15"/>
+            <path d="M60 32 C66 42 66 52 60 58 C54 52 54 42 60 32 Z" fill="#fffbeb"/>
+            <ellipse cx="60" cy="68" rx="40" ry="12" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/>
+            <path d="M20 68 C22 96 42 104 60 104 C78 104 98 96 100 68 Z" fill="#ea580c" stroke="#fbbf24" stroke-width="1.8"/>`
+        },
+        holi: {
+          key: 'holi', name: 'Holi', group: 'Festivals', keywords: 'holi, dhulandi, rang panchami',
+          palette: { bg1: '#831843', bg2: '#0e7490', accent: '#facc15', text: '#ffffff' },
+          anim: 'holi-colours', badge: 'Festival',
+          svgBody: (p) => `
+            <circle cx="34" cy="38" r="20" fill="#ec4899"/><circle cx="84" cy="36" r="22" fill="#06b6d4"/><circle cx="60" cy="28" r="16" fill="#facc15"/>
+            <path d="M18 82 Q38 60 58 82 Z" fill="#ec4899"/><path d="M16 82 L60 82 C58 98 48 104 38 104 C28 104 18 98 16 82 Z" fill="#e2e8f0"/>
+            <path d="M62 82 Q82 60 102 82 Z" fill="#facc15"/><path d="M60 82 L104 82 C102 98 92 104 82 104 C72 104 62 98 60 82 Z" fill="#e2e8f0"/>`
+        },
+        rakshabandhan: {
+          key: 'rakshabandhan', name: 'Raksha Bandhan', group: 'Festivals', keywords: 'raksha bandhan, rakshabandhan, rakhi',
+          palette: { bg1: '#7f1d1d', bg2: '#991b1b', accent: '#fbbf24', text: '#fef3c7' },
+          anim: 'rakshabandhan', badge: 'Festival',
+          svgBody: (p) => `
+            <path d="M4 60 Q28 54 44 60 M76 60 Q92 54 116 60" stroke="#dc2626" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <circle cx="60" cy="60" r="28" fill="#fef08a" stroke="#b45309" stroke-width="2.5"/>
+            <circle cx="60" cy="60" r="18" fill="#be123c"/><circle cx="60" cy="60" r="10" fill="#f59e0b"/><circle cx="60" cy="60" r="4" fill="#fffbeb"/>`
+        },
+        eid: {
+          key: 'eid', name: 'Eid', group: 'Festivals', keywords: 'eid, ramadan, ramzan, bakrid',
+          palette: { bg1: '#064e3b', bg2: '#0f172a', accent: '#fbbf24', text: '#f8fafc' },
+          anim: 'eid', badge: 'Festival',
+          svgBody: (p) => `
+            <path d="M54 18 A34 34 0 1 0 86 68 A26 26 0 1 1 54 18 Z" fill="#facc15"/>
+            <polygon points="68,30 71,39 80,39 73,44 76,53 68,48 60,53 63,44 56,39 65,39" fill="#fef08a"/>
+            <rect x="82" y="44" width="16" height="26" rx="4" fill="#fef08a" stroke="#b45309" stroke-width="1.5"/>`
+        },
+        shivratri: {
+          key: 'shivratri', name: 'Maha Shivratri', group: 'Festivals', keywords: 'shivratri, mahashivratri, bholenath',
+          palette: { bg1: '#1e1b4b', bg2: '#0f172a', accent: '#cbd5e1', text: '#f8fafc' },
+          anim: 'shivratri', badge: 'Festival',
+          svgBody: (p) => `
+            <circle cx="60" cy="58" r="44" fill="#312e81" opacity="0.5"/>
+            <path d="M74 20 A12 12 0 1 0 88 38 A9 9 0 1 1 74 20 Z" fill="#e2e8f0"/>
+            <line x1="60" y1="16" x2="60" y2="106" stroke="#fde047" stroke-width="4.5"/>
+            <path d="M36 32 Q36 56 60 56 Q84 56 84 32" fill="none" stroke="#fde047" stroke-width="4.5"/>
+            <polygon points="48,68 72,68 60,78" fill="#92400e"/><polygon points="48,86 72,86 60,76" fill="#92400e"/>`
+        },
+        ramnavami: {
+          key: 'ramnavami', name: 'Ram Navami', group: 'Festivals', keywords: 'ram navami, ramnavami, ramnami',
+          palette: { bg1: '#9a3412', bg2: '#c2410c', accent: '#fde047', text: '#fffbeb' },
+          anim: 'ramnavami', badge: 'Festival',
+          svgBody: (p) => `
+            <circle cx="60" cy="54" r="36" fill="#f59e0b" opacity="0.28"/>
+            <path d="M40 16 Q88 54 40 92" fill="none" stroke="#fde047" stroke-width="5"/>
+            <line x1="40" y1="16" x2="40" y2="92" stroke="#fef3c7" stroke-width="2"/>
+            <line x1="20" y1="54" x2="98" y2="54" stroke="#fef08a" stroke-width="3.5"/>
+            <polygon points="104,54 91,47 91,61" fill="#fde047"/>`
+        },
+        janmashtami: {
+          key: 'janmashtami', name: 'Janmashtami', group: 'Festivals', keywords: 'janmashtami, krishna, kanha',
+          palette: { bg1: '#0c4a6e', bg2: '#1e3a8a', accent: '#facc15', text: '#f0f9ff' },
+          anim: 'janmashtami', badge: 'Festival',
+          svgBody: (p) => `
+            <path d="M58 90 C36 62 38 22 68 14 C86 24 88 58 58 90 Z" fill="#15803d"/>
+            <ellipse cx="66" cy="40" rx="14" ry="17" fill="#0ea5e9"/><ellipse cx="66" cy="40" rx="7" ry="9" fill="#1e3a8a"/>
+            <rect x="16" y="74" width="90" height="10" rx="5" transform="rotate(-18 61 79)" fill="#f59e0b"/>`
+        },
+        karwachauth: {
+          key: 'karwachauth', name: 'Karwa Chauth', group: 'Festivals', keywords: 'karwa chauth, karwachauth, karva chauth',
+          palette: { bg1: '#4c0519', bg2: '#881337', accent: '#fda4af', text: '#fff1f2' },
+          anim: 'karwachauth', badge: 'Festival',
+          svgBody: (p) => `
+            <circle cx="60" cy="48" r="32" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+            <g stroke="#d97706" stroke-width="1.2" opacity="0.65"><line x1="34" y1="42" x2="86" y2="42"/><line x1="48" y1="22" x2="48" y2="74"/><line x1="72" y1="22" x2="72" y2="74"/></g>
+            <path d="M22 86 L98 86 L92 100 L28 100 Z" fill="#b45309"/>`
+        },
+        chhath: {
+          key: 'chhath', name: 'Chhath Puja', group: 'Festivals', keywords: 'chhath, chhat, chhath puja',
+          palette: { bg1: '#7c2d12', bg2: '#0f766e', accent: '#fde047', text: '#fffbeb' },
+          anim: 'chhath', badge: 'Festival',
+          svgBody: (p) => `
+            <circle cx="60" cy="54" r="26" fill="#facc15"/>
+            <path d="M12 72 Q36 62 60 72 T108 72 L108 106 L12 106 Z" fill="#0e7490"/>
+            <path d="M18 106 L18 28 M96 106 L96 28" stroke="#15803d" stroke-width="4"/>`
+        },
+        festive_mandala: {
+          key: 'festive_mandala', name: 'Festive Mandala (Default)', group: 'Festivals', keywords: 'generic festival fallback (no diya)',
+          palette: { bg1: '#4c1d95', bg2: '#1e1b4b', accent: '#fbbf24', text: '#f8fafc' },
+          anim: 'sparkles', badge: 'Safe Fallback',
+          svgBody: (p) => `
+            <g transform="translate(60,60)">
+              ${[0,45,90,135,180,225,270,315].map(a => `<ellipse cx="0" cy="-26" rx="11" ry="22" fill="#f59e0b" opacity="0.9" transform="rotate(${a})"/>`).join('')}
+              <circle r="14" fill="#fde047" stroke="#b45309" stroke-width="2"/><circle r="6" fill="#fffbeb"/>
+            </g>`
+        },
+        birthday: {
+          key: 'birthday', name: 'Birthdays', group: 'Core', keywords: 'birthday, bday, janamdin',
+          palette: { bg1: '#1e1b4b', bg2: '#4338ca', accent: '#facc15', text: '#fef3c7' },
+          anim: 'balloons-cake', badge: 'Core',
+          svgBody: (p) => `
+            <ellipse cx="26" cy="36" rx="12" ry="15" fill="#f43f5e"/><ellipse cx="94" cy="34" rx="12" ry="15" fill="#38bdf8"/>
+            <rect x="28" y="72" width="64" height="28" rx="6" fill="#f9a8d4"/><rect x="38" y="52" width="44" height="22" rx="5" fill="#fde68a"/>
+            <rect x="58" y="34" width="4" height="18" fill="#10b981"/><circle cx="60" cy="29" r="3.5" fill="#facc15"/>`
+        },
+        anniversary: {
+          key: 'anniversary', name: 'Anniversary', group: 'Core', keywords: 'anniversary, wedding, marriage',
+          palette: { bg1: '#4c0519', bg2: '#881337', accent: '#fbbf24', text: '#fff1f2' },
+          anim: 'flowers-petals', badge: 'Core',
+          svgBody: (p) => `
+            <circle cx="48" cy="64" r="22" fill="none" stroke="#facc15" stroke-width="6"/>
+            <circle cx="72" cy="64" r="22" fill="none" stroke="#fde047" stroke-width="6"/>
+            <path d="M60 40 C52 28 38 30 38 42 C38 52 60 66 60 66 C60 66 82 52 82 42 C82 30 68 28 60 40 Z" fill="#e11d48"/>`
+        },
+        newyear: {
+          key: 'newyear', name: 'New Year', group: 'Core', keywords: 'new year, nye, 2027',
+          palette: { bg1: '#020617', bg2: '#1e1b4b', accent: '#facc15', text: '#f8fafc' },
+          anim: 'newyear-crackers-date', badge: 'Core',
+          svgBody: (p) => `
+            <g stroke="#fde047" stroke-width="3" stroke-linecap="round">
+              <line x1="60" y1="14" x2="60" y2="34"/><line x1="60" y1="78" x2="60" y2="98"/>
+              <line x1="18" y1="56" x2="38" y2="56"/><line x1="82" y1="56" x2="102" y2="56"/>
+            </g><circle cx="60" cy="56" r="10" fill="#facc15"/>`
+        },
+        national: {
+          key: 'national', name: 'National Days (India)', group: 'Core', keywords: 'republic day, independence day, tiranga',
+          palette: { bg1: '#0f172a', bg2: '#1e3a8a', accent: '#fb923c', text: '#ffffff' },
+          anim: 'indian-flag', badge: 'Core',
+          svgBody: (p) => `
+            <rect x="16" y="30" width="88" height="18" fill="#FF9933"/>
+            <rect x="16" y="48" width="88" height="18" fill="#FFFFFF"/>
+            <rect x="16" y="66" width="88" height="18" fill="#138808"/>
+            <circle cx="60" cy="57" r="7.5" fill="none" stroke="#000080" stroke-width="1.8"/>`
+        },
+        custom_star: {
+          key: 'custom_star', name: 'Other / Custom', group: 'Core', keywords: 'congratulations, thank you, general',
+          palette: { bg1: '#0f766e', bg2: '#1e293b', accent: '#fde047', text: '#f8fafc' },
+          anim: 'sparkles', badge: 'Core',
+          svgBody: (p) => `
+            <circle cx="60" cy="60" r="40" fill="none" stroke="#fde047" stroke-width="3" stroke-dasharray="6 4"/>
+            <path d="M60 20 L68 50 L98 60 L68 70 L60 100 L52 70 L22 60 L52 50 Z" fill="#fde047"/>`
+        }
+      };
+      const MOTIF_KEYS = Object.keys(MOTIF_LIBRARY);
+
+      function getMotifSVG(key, idPrefix = 'm_') {
+        const m = MOTIF_LIBRARY[key] || MOTIF_LIBRARY.festive_mandala;
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">${m.svgBody(idPrefix)}</svg>`;
+      }
+
+      // Pure Canvas 2D vector motif renderer (NEVER tainted!)
+      function drawMotifCanvas(ctx, key, cx, cy, size, tSec = 0) {
+        const s = size / 120;
+        ctx.save();
+        ctx.translate(cx - 60 * s, cy - 60 * s);
+        ctx.scale(s, s);
+        if (key === 'christmas') {
+          ctx.fillStyle = '#78350f'; ctx.fillRect(52, 88, 16, 18);
+          ctx.fillStyle = '#15803d';
+          [[60,44,22,90,98,90],[60,30,28,68,92,68],[60,18,36,48,84,48]].forEach((p) => {
+            ctx.beginPath(); ctx.moveTo(p[0],p[1]); ctx.lineTo(p[2],p[3]); ctx.lineTo(p[4],p[5]); ctx.closePath(); ctx.fill();
+          });
+          ctx.fillStyle = '#e11d48'; [[48,40],[62,56],[36,82],[80,82]].forEach(([x,y]) => { ctx.beginPath(); ctx.arc(x,y,4.4,0,Math.PI*2); ctx.fill(); });
+          ctx.fillStyle = '#facc15'; [[71,39],[42,60],[56,79]].forEach(([x,y]) => { ctx.beginPath(); ctx.arc(x,y,4.2,0,Math.PI*2); ctx.fill(); });
+          const pulse = 1 + Math.sin(tSec * 4) * 0.12;
+          ctx.save(); ctx.translate(60, 15); ctx.scale(pulse, pulse);
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(0, 0, 8, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        } else if (key === 'diwali') {
+          const glow = 0.25 + Math.sin(tSec * 6) * 0.08;
+          ctx.fillStyle = `rgba(253,224,71,${glow})`; ctx.beginPath(); ctx.arc(60,44,40,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.ellipse(60,42,10,20,0,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#fffbeb'; ctx.beginPath(); ctx.ellipse(60,46,5,10,0,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.moveTo(20,68); ctx.bezierCurveTo(22,96,42,104,60,104); ctx.bezierCurveTo(78,104,98,96,100,68); ctx.closePath(); ctx.fill();
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5; ctx.stroke();
+        } else if (key === 'holi') {
+          [['#ec4899',34,38,20],['#06b6d4',84,36,22],['#facc15',60,28,16]].forEach(([c,x,y,r]) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fill(); });
+          ctx.fillStyle = '#e2e8f0'; ctx.fillRect(18,82,40,18); ctx.fillRect(62,82,40,18);
+        } else if (key === 'rakshabandhan') {
+          ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(6,60); ctx.lineTo(114,60); ctx.stroke();
+          ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(60,60,28,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#be123c'; ctx.beginPath(); ctx.arc(60,60,18,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(60,60,10,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#fffbeb'; ctx.beginPath(); ctx.arc(60,60,4,0,Math.PI*2); ctx.fill();
+        } else if (key === 'eid') {
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(54,50,28,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#064e3b'; ctx.beginPath(); ctx.arc(64,42,22,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#fef08a'; ctx.fillRect(82,46,16,24);
+        } else if (key === 'shivratri') {
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4.5;
+          ctx.beginPath(); ctx.moveTo(60,18); ctx.lineTo(60,104); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(36,34); ctx.quadraticCurveTo(36,56,60,56); ctx.quadraticCurveTo(84,56,84,34); ctx.stroke();
+          ctx.fillStyle = '#e2e8f0'; ctx.beginPath(); ctx.arc(82,26,9,0,Math.PI*2); ctx.fill();
+        } else if (key === 'ramnavami') {
+          ctx.fillStyle = 'rgba(245,158,11,0.3)'; ctx.beginPath(); ctx.arc(60,54,36,0,Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(40,16); ctx.quadraticCurveTo(88,54,40,92); ctx.stroke();
+          ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(22,54); ctx.lineTo(98,54); ctx.stroke();
+        } else if (key === 'janmashtami') {
+          ctx.fillStyle = '#15803d'; ctx.beginPath(); ctx.ellipse(60,48,22,34,0.2,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#0ea5e9'; ctx.beginPath(); ctx.ellipse(64,42,12,15,0,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#1e3a8a'; ctx.beginPath(); ctx.ellipse(64,42,6,8,0,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#f59e0b'; ctx.save(); ctx.translate(60,78); ctx.rotate(-0.3); ctx.fillRect(-44,-5,88,10); ctx.restore();
+        } else if (key === 'karwachauth') {
+          ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.arc(60,48,30,0,Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = '#b45309'; ctx.fillRect(24,84,72,14);
+        } else if (key === 'chhath') {
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(60,54,26,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#0e7490'; ctx.fillRect(14,72,92,32);
+          ctx.strokeStyle = '#15803d'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(18,104); ctx.lineTo(18,28); ctx.moveTo(98,104); ctx.lineTo(98,28); ctx.stroke();
+        } else if (key === 'national') {
+          ctx.fillStyle = '#FF9933'; ctx.fillRect(16,30,88,18);
+          ctx.fillStyle = '#FFFFFF'; ctx.fillRect(16,48,88,18);
+          ctx.fillStyle = '#138808'; ctx.fillRect(16,66,88,18);
+          ctx.strokeStyle = '#000080'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(60,57,7.5,0,Math.PI*2); ctx.stroke();
+          for (let i = 0; i < 24; i++) {
+            const a = (i * Math.PI) / 12;
+            ctx.beginPath(); ctx.moveTo(60,57); ctx.lineTo(60+Math.cos(a)*7.5,57+Math.sin(a)*7.5); ctx.stroke();
+          }
+        } else if (key === 'birthday') {
+          ctx.fillStyle = '#f43f5e'; ctx.beginPath(); ctx.ellipse(26,36,12,15,0,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(94,34,12,15,0,0,Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#f9a8d4'; ctx.fillRect(28,72,64,28);
+          ctx.fillStyle = '#fde68a'; ctx.fillRect(38,52,44,22);
+          ctx.fillStyle = '#10b981'; ctx.fillRect(58,34,4,18);
+          const f = 3.5 + Math.sin(tSec * 8) * 1.1;
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(60,29,f,0,Math.PI*2); ctx.fill();
+        } else if (key === 'anniversary') {
+          ctx.strokeStyle = '#facc15'; ctx.lineWidth = 6;
+          ctx.beginPath(); ctx.arc(48,64,22,0,Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(72,64,22,0,Math.PI*2); ctx.stroke();
+          ctx.fillStyle = '#e11d48'; ctx.beginPath(); ctx.arc(60,44,12,0,Math.PI*2); ctx.fill();
+        } else if (key === 'newyear') {
+          ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+          for (let i = 0; i < 8; i++) {
+            const a = (i * Math.PI) / 4 + tSec * 0.4;
+            ctx.beginPath(); ctx.moveTo(60 + Math.cos(a) * 18, 56 + Math.sin(a) * 18);
+            ctx.lineTo(60 + Math.cos(a) * 38, 56 + Math.sin(a) * 38); ctx.stroke();
+          }
+          ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(60,56,10,0,Math.PI*2); ctx.fill();
+        } else {
+          for (let i = 0; i < 8; i++) {
+            ctx.save(); ctx.translate(60,60); ctx.rotate((i*Math.PI)/4 + tSec * 0.15);
+            ctx.fillStyle = i%2===0 ? '#f59e0b' : '#ec4899';
+            ctx.beginPath(); ctx.ellipse(0,-24,10,20,0,0,Math.PI*2); ctx.fill();
+            ctx.restore();
+          }
+          ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(60,60,13,0,Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function resolveMotifKey(occasionText, category, manualOverride) {
+        if (manualOverride && manualOverride !== 'auto' && MOTIF_LIBRARY[manualOverride]) return manualOverride;
+        const txt = String(occasionText || '').toLowerCase();
+        if (/\b(christmas|xmas|x-mas|noel|yuletide)\b/.test(txt)) return 'christmas';
+        if (/\b(diwali|deepavali|deepawali)\b/.test(txt)) return 'diwali';
+        if (/\b(holi|dhulandi|rang\s*panchami|dol\s*jatra)\b/.test(txt)) return 'holi';
+        if (/\b(raksha\s*bandhan|rakshabandhan|rakhi)\b/.test(txt)) return 'rakshabandhan';
+        if (/\b(eid|ramadan|ramzan|bakrid|muharram)\b/.test(txt)) return 'eid';
+        if (/\b(shivratri|mahashivratri|maha\s*shivratri|bholenath|shravan|sawan)\b/.test(txt)) return 'shivratri';
+        if (/\b(ram\s*navami|ramnavami|ramnami|ram\s*nami)\b/.test(txt)) return 'ramnavami';
+        if (/\b(janmashtami|krishna|kanha|gokulashtami)\b/.test(txt)) return 'janmashtami';
+        if (/\b(karwa\s*chauth|karwachauth|karva\s*chauth)\b/.test(txt)) return 'karwachauth';
+        if (/\b(chhath|chhat|chhath\s*puja)\b/.test(txt)) return 'chhath';
+        if (/\b(republic\s*day|independence\s*day|15\s*august|26\s*january|tiranga|national\s*day)\b/.test(txt)) return 'national';
+        if (/\b(new\s*year|nye)\b/.test(txt)) return 'newyear';
+        if (/\b(birthday|bday|b'day|janamdin)\b/.test(txt)) return 'birthday';
+        if (/\b(anniversary|wedding|marriage|shaadi)\b/.test(txt)) return 'anniversary';
+        if (category === 'Birthdays') return 'birthday';
+        if (category === 'Anniversary') return 'anniversary';
+        if (category === 'New Year') return 'newyear';
+        if (category === 'National Days') return 'national';
+        if (category === 'Festivals') return 'festive_mandala'; // NEVER diwali
+        return 'custom_star';
+      }
+
+      /* ==================== 720 PROCEDURAL THEMES ==================== */
+      const CATEGORIES = ['Birthdays', 'Anniversary', 'New Year', 'National Days', 'Festivals', 'Other / Custom'];
+      const LAYOUTS = ['Classic','Royal','Ribbon','Arch','Minimal','Editorial','Floral','Luxe','Emblem','Silk'];
+      const TEXTURES = ['Soft Dots','Diagonal','Starburst','Grid','Vignette','Flat'];
+      const PALETTES = {
+        'Birthdays': [['#1e1b4b','#4338ca','#facc15','#fef3c7'],['#be123c','#fb7185','#fde047','#fff1f2'],['#0f766e','#2dd4bf','#facc15','#f0fdfa'],['#581c87','#a855f7','#fde047','#faf5ff']],
+        'Anniversary': [['#4c0519','#881337','#fbbf24','#fff1f2'],['#1c1917','#44403c','#d4af37','#fafaf9'],['#701a75','#a21caf','#f9a8d4','#fdf4ff'],['#14532d','#166534','#d4af37','#f0fdf4']],
+        'New Year': [['#020617','#1e1b4b','#facc15','#f8fafc'],['#09090b','#27272a','#d4af37','#fafafa'],['#0f172a','#1d4ed8','#38bdf8','#f0f9ff'],['#312e81','#6d28d9','#fde047','#f5f3ff']],
+        'National Days': [['#0f172a','#1e3a8a','#fb923c','#ffffff'],['#14532d','#15803d','#f59e0b','#f0fdf4'],['#7c2d12','#ea580c','#ffffff','#fff7ed'],['#172554','#000080','#ff9933','#ffffff']],
+        'Festivals': [['#064e3b','#14532d','#facc15','#f8fafc'],['#4c1d95','#1e1b4b','#fbbf24','#f8fafc'],['#831843','#0e7490','#facc15','#ffffff'],['#7f1d1d','#991b1b','#fbbf24','#fef3c7']],
+        'Other / Custom': [['#0f766e','#1e293b','#fde047','#f8fafc'],['#1e293b','#334155','#38bdf8','#f8fafc'],['#312e81','#4338ca','#fde047','#eef2ff'],['#3f3f46','#18181b','#f59e0b','#ffffff']]
+      };
+      const ALL_THEMES = [];
+      CATEGORIES.forEach((cat) => {
+        const pals = PALETTES[cat];
+        for (let i = 0; i < 120; i++) {
+          const p = pals[i % pals.length];
+          ALL_THEMES.push({
+            id: `t-${cat.slice(0,3).toLowerCase()}-${i+1}`,
+            category: cat, name: `${cat.split(' ')[0]} ${LAYOUTS[i % LAYOUTS.length]} #${i+1}`,
+            bg1: p[0], bg2: p[1], accent: p[2], text: p[3],
+            texIdx: i % TEXTURES.length, texName: TEXTURES[i % TEXTURES.length]
+          });
+        }
+      });
+
+      const QUICK_OCCASIONS = [
+        { label: 'Christmas', cat: 'Festivals', title: 'Merry Christmas' },
+        { label: 'Diwali', cat: 'Festivals', title: 'Happy Diwali' },
+        { label: 'Holi', cat: 'Festivals', title: 'Happy Holi' },
+        { label: 'Raksha Bandhan', cat: 'Festivals', title: 'Happy Raksha Bandhan' },
+        { label: 'Eid', cat: 'Festivals', title: 'Eid Mubarak' },
+        { label: 'Shivratri', cat: 'Festivals', title: 'Happy Maha Shivratri' },
+        { label: 'Ram Navami', cat: 'Festivals', title: 'Happy Ram Navami' },
+        { label: 'Janmashtami', cat: 'Festivals', title: 'Happy Janmashtami' },
+        { label: 'Karwa Chauth', cat: 'Festivals', title: 'Happy Karwa Chauth' },
+        { label: 'Chhath Puja', cat: 'Festivals', title: 'Happy Chhath Puja' },
+        { label: 'Birthday', cat: 'Birthdays', title: 'Happy Birthday' },
+        { label: 'Anniversary', cat: 'Anniversary', title: 'Happy Anniversary' },
+        { label: 'New Year', cat: 'New Year', title: 'Happy New Year' },
+        { label: 'Republic Day', cat: 'National Days', title: 'Happy Republic Day' },
+        { label: 'Independence Day', cat: 'National Days', title: 'Happy Independence Day' },
+        { label: 'Congrats', cat: 'Other / Custom', title: 'Congratulations' }
+      ];
+
+      function buildWishMessage(mk, occ, to, ms, tone) {
+        const t = (to || 'Friend').trim(), m = ms ? ` (${ms})` : '';
+        if (mk === 'christmas') return `Merry Christmas, ${t}${m}! Wishing you peace, warm memories, twinkling lights, and joy all season long.`;
+        if (mk === 'diwali') return `Happy Diwali, ${t}${m}! May the festival of lights illuminate your home with peace, health, and prosperity.`;
+        if (mk === 'holi') return `Happy Holi, ${t}${m}! Wishing you vibrant gulal, sweet moments, laughter, and bright new beginnings.`;
+        if (mk === 'rakshabandhan') return `Happy Raksha Bandhan, ${t}${m}! Celebrating our lifelong bond of love, trust, and joyful memories.`;
+        if (mk === 'eid') return `Eid Mubarak, ${t}${m}! May this blessed day bring peace, serenity, and abundant happiness.`;
+        if (mk === 'shivratri') return `Har Har Mahadev! Wishing you a serene and blessed Maha Shivratri, ${t}${m}.`;
+        if (mk === 'ramnavami') return `Jai Shri Ram! Happy Ram Navami, ${t}${m}. May peace, courage, and harmony guide your year.`;
+        if (mk === 'janmashtami') return `Happy Janmashtami, ${t}${m}! May joy, devotion, and melody fill your home.`;
+        if (mk === 'karwachauth') return `Happy Karwa Chauth, ${t}${m}! Wishing you moonlight serenity and eternal companionship.`;
+        if (mk === 'chhath') return `Happy Chhath Puja, ${t}${m}! May the radiant sun bless you with health and abundance.`;
+        if (tone === 'Funny') return `${occ}${m}, ${t}! Cake, smiles, zero stress, and celebration mode strictly ON!`;
+        if (tone === 'Formal') return `Sending our warmest regards on ${occ}${m}, ${t}. Wishing you continued success and happiness.`;
+        if (tone === 'Poetic') return `May golden light and gentle grace crown your ${occ}${m}, dear ${t}, today and always.`;
+        return `Warmest wishes for a wonderful ${occ}${m}, ${t}! May this special day bring lasting joy.`;
+      }
+
+      /* ==================== APP STATE ==================== */
+      const state = {
+        activeTab: 'studio',
+        themeId: ALL_THEMES[0].id,
+        favThemes: safeStorage.get('wc_v5_favs', []),
+        studio: {
+          category: 'Festivals', occasion: 'Merry Christmas', to: 'Priya', from: 'Rahul',
+          milestone: '2026', date: '', tone: 'Warm',
+          message: buildWishMessage('christmas', 'Merry Christmas', 'Priya', '2026', 'Warm'),
+          motifOverride: 'auto', syncPalette: true, ratio: '3:4', shimmer: true,
+          photoDataUrl: null, photoImg: null, photoFrame: 'circle', useCollage: false
+        },
+        anim: { enabled: true, autoDetect: true, primary: 'christmas-snow', intensity: 1.0, speed: 1.0, playing: true, combo: false },
+        saveModal: { format: 'gif', gifQuality: 'balanced', bakeAnimPng: true, blob: null, dataUrl: '', filename: 'WishCraft.gif', mime: 'image/gif', width: 420, height: 560, cancelToken: 0, metaText: '' },
+        textModal: { filename: 'file.txt', mime: 'text/plain' },
+        svgGallery: { filter: 'All', darkBg: true },
+        explorer: { category: 'All', search: '', page: 1, perPage: 24, onlyFavs: false, useActiveMotif: false },
+        collage: { photos: [], layout: 'grid-4', gap: 10, border: 10, radius: 12, borderColor: '#ffffff', caption: 'Best Memories Together', showCaption: true, dataUrl: null, img: null },
+        magic: { photos: [], stream: null, facing: 'user' },
+        vault: {
+          events: safeStorage.get('wc_v5_events', [
+            { id: 'e1', name: 'Priya', relation: 'Sister', category: 'Festivals', occasion: 'Merry Christmas', date: '2026-12-25', motif: 'christmas', notes: 'Snowfall GIF card' },
+            { id: 'e2', name: 'Everyone', relation: 'Family', category: 'New Year', occasion: 'Happy New Year', date: '2027-01-01', motif: 'newyear', notes: '' },
+            { id: 'e3', name: 'India', relation: 'National', category: 'National Days', occasion: 'Republic Day', date: '1950-01-26', motif: 'national', notes: '' },
+            { id: 'e4', name: 'Mom', relation: 'Family', category: 'Birthdays', occasion: "Mom's Birthday", date: '1971-05-14', motif: 'birthday', notes: '' },
+            { id: 'e5', name: 'Family', relation: 'Family', category: 'Festivals', occasion: 'Happy Diwali', date: '2027-10-29', motif: 'diwali', notes: '' }
+          ]),
+          view: 'list', search: '', category: 'All',
+          calMonth: new Date().getMonth(), calYear: new Date().getFullYear(), selectedDay: new Date().getDate(), queueDays: 30
+        }
+      };
+
+      function getActivePalette() {
+        const mk = resolveMotifKey(state.studio.occasion, state.studio.category, state.studio.motifOverride);
+        if (state.studio.syncPalette && MOTIF_LIBRARY[mk]) return MOTIF_LIBRARY[mk].palette;
+        const t = ALL_THEMES.find((x) => x.id === state.themeId) || ALL_THEMES[0];
+        return { bg1: t.bg1, bg2: t.bg2, accent: t.accent, text: t.text };
+      }
+
+      /* ==================== SEEDED DETERMINISTIC PARTICLE TABLE ==================== */
+      const SEED_PARTS = Array.from({ length: 48 }, (_, i) => {
+        const s = (n) => Math.abs(Math.sin(n * 12.9898 + 78.233) * 43758.5453) % 1;
+        return {
+          x: s(i + 1), y: s(i + 101), sz: 0.6 + s(i + 201) * 0.9,
+          phase: s(i + 301) * Math.PI * 2,
+          spd: 1 + Math.floor(s(i + 401) * 2),
+          hue: ['#f43f5e','#facc15','#10b981','#38bdf8','#a855f7','#ec4899','#fb923c'][i % 7]
+        };
+      });
+
+      /* ==================== DETERMINISTIC OCCASION ANIMATION ENGINE ==================== */
+      function drawAnimationFrame(ctx, w, h, animType, tSec, loopSec, intensity, speed) {
+        if (!animType || animType === 'none') return;
+        const tau = Math.PI * 2;
+        const ph = ((tSec * speed) % loopSec) / loopSec; // [0, 1) seamless loop phase
+        const ang = ph * tau;
+        const n = Math.max(8, Math.min(44, Math.round(26 * intensity)));
+        const u = Math.min(w, h) / 400;
+
+        ctx.save();
+        if (animType === 'christmas-snow') {
+          // Multi-depth falling snow + rotating 6-point crystal snowflakes + twinkling gold stars
+          for (let i = 0; i < n; i++) {
+            const p = SEED_PARTS[i];
+            const px = ((p.x + Math.sin(ang + p.phase) * 0.045 + 1) % 1) * w;
+            const py = ((p.y + ph * p.spd) % 1) * h;
+            const r = (2.2 + p.sz * 2.8) * u;
+            if (i % 5 === 0) {
+              ctx.save(); ctx.translate(px, py); ctx.rotate(ang + p.phase);
+              ctx.strokeStyle = 'rgba(224,242,254,0.88)'; ctx.lineWidth = Math.max(1, 1.3 * u);
+              for (let k = 0; k < 3; k++) {
+                ctx.rotate(Math.PI / 3);
+                ctx.beginPath(); ctx.moveTo(-r * 1.9, 0); ctx.lineTo(r * 1.9, 0); ctx.stroke();
+              }
+              ctx.restore();
+            } else {
+              ctx.fillStyle = `rgba(255,255,255,${0.55 + p.sz * 0.35})`;
+              ctx.beginPath(); ctx.arc(px, py, r, 0, tau); ctx.fill();
+            }
+          }
+          for (let i = 0; i < 6; i++) {
+            const p = SEED_PARTS[i + 30];
+            const a = 0.25 + 0.7 * Math.abs(Math.sin(ang * 2 + p.phase));
+            ctx.fillStyle = `rgba(253,224,71,${a})`;
+            ctx.beginPath(); ctx.arc(p.x * w, p.y * h * 0.65, 3 * u, 0, tau); ctx.fill();
+          }
+        } else if (animType === 'balloons-cake') {
+          // Glossy floating balloons with swaying strings + confetti ribbons + corner mini cakes
+          for (let i = 0; i < Math.min(10, Math.round(7 * intensity)); i++) {
+            const p = SEED_PARTS[i];
+            const bx = ((p.x + Math.sin(ang + p.phase) * 0.04 + 1) % 1) * w;
+            const by = h + 28 * u - ((ph * p.spd + p.y) % 1) * (h + 60 * u);
+            const rx = 14 * u * p.sz, ry = 18 * u * p.sz;
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = Math.max(1, u);
+            ctx.beginPath(); ctx.moveTo(bx, by + ry);
+            ctx.quadraticCurveTo(bx + Math.sin(ang * 2 + p.phase) * 8 * u, by + ry + 14 * u, bx, by + ry + 26 * u); ctx.stroke();
+            ctx.fillStyle = p.hue;
+            ctx.beginPath(); ctx.ellipse(bx, by, rx, ry, 0, 0, tau); ctx.fill();
+            ctx.fillStyle = 'rgba(255,255,255,0.42)';
+            ctx.beginPath(); ctx.ellipse(bx - rx * 0.3, by - ry * 0.3, rx * 0.22, ry * 0.3, -0.4, 0, tau); ctx.fill();
+          }
+          // Bottom corner mini flickering cake accents
+          [w * 0.12, w * 0.88].forEach((cx, idx) => {
+            const cy = h - 28 * u;
+            ctx.fillStyle = '#f9a8d4'; ctx.fillRect(cx - 16 * u, cy, 32 * u, 16 * u);
+            ctx.fillStyle = '#fde68a'; ctx.fillRect(cx - 11 * u, cy - 10 * u, 22 * u, 10 * u);
+            ctx.fillStyle = '#10b981'; ctx.fillRect(cx - 2 * u, cy - 19 * u, 4 * u, 9 * u);
+            const fl = (3.5 + Math.sin(ang * 4 + idx) * 1.1) * u;
+            ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cx, cy - 22 * u, fl, 0, tau); ctx.fill();
+          });
+        } else if (animType === 'flowers-petals') {
+          // Tumbling rose petals + blooming corner rosettes + floating heart sparkles
+          for (let i = 0; i < n; i++) {
+            const p = SEED_PARTS[i];
+            const px = ((p.x + Math.sin(ang + p.phase) * 0.06 + 1) % 1) * w;
+            const py = ((p.y + ph * p.spd) % 1) * h;
+            ctx.save(); ctx.translate(px, py); ctx.rotate(ang + p.phase);
+            ctx.fillStyle = i % 3 === 0 ? '#fda4af' : (i % 3 === 1 ? '#fb7185' : '#fde68a');
+            ctx.beginPath(); ctx.ellipse(0, 0, 7 * u, 3.6 * u, 0, 0, tau); ctx.fill();
+            ctx.restore();
+          }
+          const bloom = 0.85 + Math.sin(ang * 2) * 0.15;
+          [[28 * u, 28 * u], [w - 28 * u, 28 * u]].forEach(([fx, fy]) => {
+            ctx.save(); ctx.translate(fx, fy); ctx.scale(bloom, bloom);
+            for (let k = 0; k < 6; k++) {
+              ctx.rotate(Math.PI / 3);
+              ctx.fillStyle = 'rgba(244,63,94,0.75)';
+              ctx.beginPath(); ctx.ellipse(0, -11 * u, 6 * u, 10 * u, 0, 0, tau); ctx.fill();
+            }
+            ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(0, 0, 5 * u, 0, tau); ctx.fill();
+            ctx.restore();
+          });
+        } else if (animType === 'diwali-crackers') {
+          // Multi-burst golden fireworks + warm glowing corner diyas (DIWALI ONLY!)
+          [[0.22, 0.22, 0], [0.78, 0.24, 0.33], [0.5, 0.14, 0.66]].forEach(([fx, fy, offset]) => {
+            const lp = (ph + offset) % 1;
+            const r = lp * 64 * u * intensity;
+            const alpha = Math.max(0, 1 - lp);
+            const cx = fx * w, cy = fy * h;
+            for (let k = 0; k < 14; k++) {
+              const a = (k / 14) * tau;
+              ctx.fillStyle = k % 2 === 0 ? `rgba(253,224,71,${alpha})` : `rgba(251,146,60,${alpha})`;
+              ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r + lp * lp * 16 * u, 2.8 * u, 0, tau); ctx.fill();
+            }
+          });
+          // Corner diyas ONLY in Diwali
+          [w * 0.14, w * 0.86].forEach((dx, idx) => {
+            const dy = h - 22 * u;
+            const glow = 0.28 + Math.sin(ang * 4 + idx) * 0.1;
+            ctx.fillStyle = `rgba(251,191,36,${glow})`; ctx.beginPath(); ctx.arc(dx, dy - 14 * u, 24 * u, 0, tau); ctx.fill();
+            ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.ellipse(dx, dy - 12 * u, 5 * u, 9 * u, 0, 0, tau); ctx.fill();
+            ctx.fillStyle = '#ea580c'; ctx.beginPath(); ctx.arc(dx, dy, 15 * u, 0, Math.PI); ctx.fill();
+          });
+        } else if (animType === 'holi-colours') {
+          // Bursting vibrant gulal clouds + expanding splash rings + swirling droplets
+          const cols = ['236,72,153', '6,182,212', '250,204,21', '16,185,129'];
+          [[28 * u, 28 * u], [w - 28 * u, 28 * u], [28 * u, h - 28 * u], [w - 28 * u, h - 28 * u]].forEach(([cx, cy], i) => {
+            const lp = (ph + i * 0.25) % 1;
+            const r = (22 + lp * 44 * intensity) * u;
+            ctx.fillStyle = `rgba(${cols[i]},${0.42 * (1 - lp * 0.6)})`;
+            ctx.beginPath(); ctx.arc(cx, cy, r, 0, tau); ctx.fill();
+            ctx.strokeStyle = `rgba(${cols[i]},${0.6 * (1 - lp)})`; ctx.lineWidth = 2.5 * u;
+            ctx.beginPath(); ctx.arc(cx, cy, r * 1.15, 0, tau); ctx.stroke();
+          });
+          for (let i = 0; i < n; i++) {
+            const p = SEED_PARTS[i];
+            ctx.fillStyle = p.hue;
+            ctx.beginPath(); ctx.arc(((p.x + Math.sin(ang + p.phase) * 0.05 + 1) % 1) * w, ((p.y + ph * p.spd) % 1) * h, (2.5 + p.sz * 2.5) * u, 0, tau); ctx.fill();
+          }
+        } else if (animType === 'indian-flag') {
+          // Sine-wave rippling Indian Tiranga ribbon with 24-spoke Ashoka Chakra + tricolour petals
+          const bw = w * 0.56, bh = 36 * u, bx = (w - bw) / 2, by = 18 * u;
+          const segs = 24, sw = bw / segs;
+          ['#FF9933', '#FFFFFF', '#138808'].forEach((col, band) => {
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            for (let i = 0; i <= segs; i++) {
+              const x = bx + i * sw;
+              const y = by + band * (bh / 3) + Math.sin(ang * 2 + i * 0.4) * 3.5 * u;
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            for (let i = segs; i >= 0; i--) {
+              const x = bx + i * sw;
+              const y = by + (band + 1) * (bh / 3) + Math.sin(ang * 2 + i * 0.4) * 3.5 * u;
+              ctx.lineTo(x, y);
+            }
+            ctx.closePath(); ctx.fill();
+          });
+          const cx = w / 2, cy = by + bh / 2 + Math.sin(ang * 2 + 12 * 0.4) * 3.5 * u, cr = 5.4 * u;
+          ctx.strokeStyle = '#000080'; ctx.lineWidth = Math.max(1, 1.2 * u);
+          ctx.beginPath(); ctx.arc(cx, cy, cr, 0, tau); ctx.stroke();
+          for (let i = 0; i < 24; i++) {
+            const a = (i * Math.PI) / 12;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * cr, cy + Math.sin(a) * cr); ctx.stroke();
+          }
+          const tc = ['#FF9933', '#FFFFFF', '#138808'];
+          for (let i = 0; i < Math.min(20, n); i++) {
+            const p = SEED_PARTS[i];
+            ctx.save(); ctx.translate(((p.x + Math.sin(ang + p.phase) * 0.04 + 1) % 1) * w, ((p.y + ph * p.spd) % 1) * h);
+            ctx.rotate(ang + p.phase); ctx.fillStyle = tc[i % 3];
+            ctx.beginPath(); ctx.ellipse(0, 0, 5.5 * u, 2.8 * u, 0, 0, tau); ctx.fill(); ctx.restore();
+          }
+        } else if (animType === 'newyear-crackers-date') {
+          // Celebratory fireworks + animated flipping year badge (currentYear -> currentYear + 1)
+          const yr = new Date().getFullYear();
+          [[0.2, 0.2, 0], [0.8, 0.22, 0.5]].forEach(([fx, fy, offset]) => {
+            const lp = (ph + offset) % 1;
+            const r = lp * 62 * u * intensity;
+            const alpha = Math.max(0, 1 - lp);
+            const cx = fx * w, cy = fy * h;
+            for (let k = 0; k < 14; k++) {
+              const a = (k / 14) * tau;
+              ctx.fillStyle = k % 2 === 0 ? `rgba(250,204,21,${alpha})` : `rgba(56,189,248,${alpha})`;
+              ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 2.6 * u, 0, tau); ctx.fill();
+            }
+          });
+          // Animated Year Flip Badge
+          const showNext = ph >= 0.5;
+          const flipScale = Math.max(0.15, Math.abs(Math.cos(ang)));
+          ctx.save(); ctx.translate(w / 2, h - 32 * u); ctx.scale(1, flipScale);
+          ctx.fillStyle = '#facc15';
+          const bw = 96 * u, bh = 30 * u;
+          ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+          ctx.fillStyle = '#0f172a'; ctx.font = `800 ${Math.round(16 * u)}px sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(String(showNext ? yr + 1 : yr), 0, 1 * u);
+          ctx.restore();
+        } else if (animType === 'ramnavami' || animType === 'chhath') {
+          ctx.save(); ctx.translate(w / 2, h * 0.2); ctx.rotate(ang * 0.5);
+          for (let i = 0; i < 12; i++) {
+            ctx.rotate(Math.PI / 6);
+            ctx.fillStyle = 'rgba(253,224,71,0.12)';
+            ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-10 * u, -w * 0.45); ctx.lineTo(10 * u, -w * 0.45); ctx.closePath(); ctx.fill();
+          }
+          ctx.restore();
+          for (let i = 0; i < Math.min(20, n); i++) {
+            const p = SEED_PARTS[i]; ctx.fillStyle = animType === 'ramnavami' ? '#fb923c' : '#fde047';
+            ctx.beginPath(); ctx.ellipse(((p.x + Math.sin(ang + p.phase) * 0.04 + 1) % 1) * w, ((p.y + ph * p.spd) % 1) * h, 5 * u, 2.5 * u, ang + p.phase, 0, tau); ctx.fill();
+          }
+        } else {
+          // Universal sparkles / subtle occasion shimmer
+          for (let i = 0; i < n; i++) {
+            const p = SEED_PARTS[i];
+            const a = 0.25 + 0.7 * Math.abs(Math.sin(ang * 2 + p.phase));
+            ctx.fillStyle = animType === 'rakshabandhan' ? `rgba(251,146,60,${a})` : animType === 'janmashtami' ? `rgba(56,189,248,${a})` : animType === 'shivratri' ? `rgba(226,232,240,${a})` : animType === 'karwachauth' ? `rgba(253,164,175,${a})` : `rgba(253,224,71,${a})`;
+            ctx.beginPath(); ctx.arc(p.x * w, p.y * h, (2 + p.sz * 2.2) * u, 0, tau); ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      /* ==================== UNIFIED DETERMINISTIC RENDER PIPELINE ==================== */
+      function renderCompositeCardFrame(ctx, w, h, st, tSec, includeAnim, animIntensity, animSpeed, loopSec = 2.4) {
+        const pal = getActivePalette();
+        const theme = ALL_THEMES.find((x) => x.id === st.themeId) || ALL_THEMES[0];
+        const mk = resolveMotifKey(st.studio.occasion, st.studio.category, st.studio.motifOverride);
+        const u = Math.min(w, h) / 400;
+
+        // Background gradient
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, pal.bg1); grad.addColorStop(1, pal.bg2);
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+        // Subtle procedural texture
+        ctx.save();
+        ctx.globalAlpha = 0.1; ctx.fillStyle = pal.accent;
+        if (theme.texIdx === 0) {
+          for (let y = 18 * u; y < h; y += 28 * u) for (let x = 18 * u; x < w; x += 28 * u) { ctx.beginPath(); ctx.arc(x, y, 1.8 * u, 0, Math.PI * 2); ctx.fill(); }
+        } else if (theme.texIdx === 1) {
+          ctx.strokeStyle = pal.accent; ctx.lineWidth = u;
+          for (let i = -h; i < w + h; i += 24 * u) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + h, h); ctx.stroke(); }
+        }
+        ctx.restore();
+
+        // Ornamental border
+        ctx.strokeStyle = pal.accent; ctx.lineWidth = 3.5 * u;
+        ctx.strokeRect(14 * u, 14 * u, w - 28 * u, h - 28 * u);
+        ctx.save(); ctx.globalAlpha = 0.45; ctx.lineWidth = 1.2 * u;
+        ctx.strokeRect(21 * u, 21 * u, w - 42 * u, h - 42 * u); ctx.restore();
+
+        // Pure vector motif
+        const motifSize = st.studio.ratio === '16:9' ? h * 0.24 : Math.min(w, h) * 0.24;
+        drawMotifCanvas(ctx, mk, w / 2, h * 0.2, motifSize, includeAnim ? tSec : 0);
+
+        // Typography
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = pal.accent;
+        ctx.font = `700 ${Math.round(12 * u)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillText(`TO ${(st.studio.to || 'YOU').toUpperCase()}`, w / 2, h * 0.35);
+
+        ctx.fillStyle = pal.text;
+        const occSize = st.studio.ratio === '16:9' ? 28 * u : 30 * u;
+        ctx.font = `700 ${Math.round(occSize)}px Georgia, serif`;
+        ctx.fillText(st.studio.occasion || 'Special Wish', w / 2, h * 0.425, w * 0.84);
+
+        if (st.studio.milestone) {
+          ctx.fillStyle = pal.accent;
+          ctx.font = `700 ${Math.round(12 * u)}px sans-serif`;
+          ctx.fillText(st.studio.milestone, w / 2, h * 0.48);
+        }
+
+        // Optional Photo / Collage Overlay
+        const photoImg = st.studio.useCollage && st.collage.img ? st.collage.img : st.studio.photoImg;
+        let msgStartY = h * 0.56;
+        if (photoImg) {
+          const pw = w * 0.36, ph = h * 0.18, px = (w - pw) / 2, py = h * 0.51;
+          ctx.save();
+          if (st.studio.photoFrame === 'circle' && !st.studio.useCollage) {
+            const cr = Math.min(pw, ph) / 2;
+            ctx.beginPath(); ctx.arc(w / 2, py + cr, cr, 0, Math.PI * 2); ctx.clip();
+            ctx.drawImage(photoImg, w / 2 - cr, py, cr * 2, cr * 2);
+            ctx.restore();
+            ctx.strokeStyle = pal.accent; ctx.lineWidth = 2.5 * u;
+            ctx.beginPath(); ctx.arc(w / 2, py + cr, cr, 0, Math.PI * 2); ctx.stroke();
+          } else {
+            ctx.drawImage(photoImg, px, py, pw, ph);
+            ctx.strokeStyle = pal.accent; ctx.lineWidth = 2.5 * u;
+            ctx.strokeRect(px, py, pw, ph);
+            ctx.restore();
+          }
+          msgStartY = h * 0.74;
+        }
+
+        // Wrapped message
+        ctx.fillStyle = pal.text;
+        ctx.font = `500 ${Math.round(13.5 * u)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        const words = String(st.studio.message || '').split(/\s+/);
+        let line = '', y = msgStartY;
+        const lh = 19 * u;
+        words.forEach((wd) => {
+          const test = line ? `${line} ${wd}` : wd;
+          if (ctx.measureText(test).width > w * 0.78 && line) {
+            ctx.fillText(line, w / 2, y); line = wd; y += lh;
+          } else line = test;
+        });
+        if (line) ctx.fillText(line, w / 2, y);
+
+        // Footer
+        ctx.fillStyle = pal.accent;
+        ctx.font = `700 ${Math.round(12.5 * u)}px sans-serif`;
+        ctx.fillText(`With love, ${st.studio.from || 'WishCraft'}`, w / 2, h * 0.875);
+
+        // Foil shimmer sweep
+        if (st.studio.shimmer && includeAnim) {
+          const sp = ((tSec * animSpeed) % loopSec) / loopSec;
+          const sx = -w * 0.4 + sp * w * 1.8;
+          ctx.save();
+          const sg = ctx.createLinearGradient(sx, 0, sx + w * 0.28, h);
+          sg.addColorStop(0, 'rgba(255,255,255,0)');
+          sg.addColorStop(0.5, 'rgba(255,255,255,0.14)');
+          sg.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = sg; ctx.fillRect(0, 0, w, h);
+          ctx.restore();
+        }
+
+        // Live Occasion Animation Layer
+        if (includeAnim) {
+          drawAnimationFrame(ctx, w, h, st.anim.primary, tSec, loopSec, animIntensity, animSpeed);
+          if (st.anim.combo) drawAnimationFrame(ctx, w, h, 'sparkles', tSec, loopSec, animIntensity * 0.55, animSpeed);
+        }
+      }
+
+      /* ==================== LIVE PREVIEW LOOP ==================== */
+      let liveCanvas = null, liveCtx = null, liveW = 400, liveH = 533, liveT = 0, lastTs = 0;
+      function resizeLiveCanvas() {
+        liveCanvas = document.getElementById('liveCardCanvas');
+        if (!liveCanvas || !liveCanvas.parentElement) return;
+        const r = liveCanvas.parentElement.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        liveW = r.width; liveH = r.height;
+        liveCanvas.width = Math.floor(r.width * dpr);
+        liveCanvas.height = Math.floor(r.height * dpr);
+        liveCtx = liveCanvas.getContext('2d');
+        liveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        renderCompositeCardFrame(liveCtx, liveW, liveH, state, liveT, state.anim.enabled, state.anim.intensity, state.anim.speed, 2.4);
+      }
+      function animLoop(ts) {
+        const dt = Math.min(0.05, (ts - (lastTs || ts)) / 1000);
+        lastTs = ts;
+        if (state.anim.playing && state.anim.enabled) liveT += dt;
+        if (liveCtx && state.activeTab === 'studio') {
+          renderCompositeCardFrame(liveCtx, liveW, liveH, state, liveT, state.anim.enabled, state.anim.intensity, state.anim.speed, 2.4);
+        }
+        requestAnimationFrame(animLoop);
+      }
+
+      /* ==================== #saveModal — 3 FORMATS (ANIMATED GIF, HD VIDEO, STATIC PNG) ==================== */
+      function getDimsForRatio(ratio, base) {
+        if (ratio === '16:9') return [Math.round(base * 1.33), Math.round(base * 0.75)];
+        if (ratio === '1:1') return [base, base];
+        return [base, Math.round(base * 1.3333)];
+      }
+      function setModalView(mode) {
+        document.getElementById('saveProgressWrap').classList.toggle('hidden', mode !== 'progress');
+        document.getElementById('savePreviewImg').classList.toggle('hidden', mode !== 'img');
+        document.getElementById('savePreviewVideo').classList.toggle('hidden', mode !== 'video');
+        document.getElementById('saveFallbackMsg').classList.toggle('hidden', mode !== 'fallback');
+      }
+      function updateSaveDiagnostics(extra) {
+        const { width, height, blob, mime, metaText } = state.saveModal;
+        const kb = blob ? `${Math.round(blob.size / 1024)} KB` : '—';
+        let canShare = false;
+        try {
+          if (blob) {
+            const f = new File([blob], state.saveModal.filename, { type: mime });
+            canShare = !!(navigator.canShare && navigator.canShare({ files: [f] }));
+          }
+        } catch (e) {}
+        const shBtn = document.getElementById('btnSaveNativeShare');
+        shBtn.disabled = !canShare || !blob;
+        shBtn.textContent = canShare ? 'Share / Save to Photos' : 'Share (Unavailable)';
+        document.getElementById('saveIframeNotice').classList.toggle('hidden', !isInIframe());
+        document.getElementById('saveDiagStrip').textContent =
+          `${mime.toUpperCase()} • ${width}×${height} • ${metaText || extra || ''} • ${kb} • ${isInIframe() ? 'Iframe' : 'Standalone'} • Share: ${canShare ? 'Yes' : 'No'}`;
+      }
+
+      async function generateSaveFormat(fmt) {
+        const token = ++state.saveModal.cancelToken;
+        state.saveModal.format = fmt;
+        document.querySelectorAll('#saveFormatTabs .fmt-tab').forEach((b) => b.classList.toggle('active', b.dataset.fmt === fmt));
+        document.getElementById('gifQualityWrap').classList.toggle('hidden', fmt !== 'gif');
+        document.getElementById('pngAnimToggleWrap').classList.toggle('hidden', fmt !== 'png');
+        document.getElementById('videoOptionsHint').classList.toggle('hidden', fmt !== 'video');
+
+        const baseName = `WishCraft-${resolveMotifKey(state.studio.occasion, state.studio.category, state.studio.motifOverride)}-${(state.studio.to || 'card').replace(/[^a-z0-9]/gi, '-')}`;
+
+        if (fmt === 'png') {
+          setModalView('progress');
+          document.getElementById('saveProgressLabel').textContent = 'Rendering high-res PNG...';
+          document.getElementById('saveProgressFill').style.width = '60%';
+          const [W, H] = getDimsForRatio(state.studio.ratio, 1080);
+          const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+          const ctx = cv.getContext('2d');
+          renderCompositeCardFrame(ctx, W, H, state, liveT, state.saveModal.bakeAnimPng && state.anim.enabled, state.anim.intensity, state.anim.speed, 2.4);
+          const dataUrl = cv.toDataURL('image/png');
+          const blob = dataURLToBlob(dataUrl);
+          if (token !== state.saveModal.cancelToken) return;
+          state.saveModal = { ...state.saveModal, width: W, height: H, blob, dataUrl, mime: 'image/png', filename: `${baseName}.png`, metaText: state.saveModal.bakeAnimPng ? 'Still + Anim' : 'Clean Still' };
+          document.getElementById('savePreviewImg').src = dataUrl;
+          document.getElementById('saveLongPressHint').innerHTML = '<strong>iPhone / Android tip:</strong> Long-press the image above and tap <strong>Save Image</strong>.';
+          setModalView('img');
+          updateSaveDiagnostics();
+          return;
+        }
+
+        if (fmt === 'gif') {
+          const isCrisp = state.saveModal.gifQuality === 'crisp';
+          const baseW = isCrisp ? 480 : 360;
+          const totalFrames = isCrisp ? 30 : 24;
+          const delayMs = isCrisp ? 80 : 100;
+          const loopSec = (totalFrames * delayMs) / 1000;
+          const [W, H] = getDimsForRatio(state.studio.ratio, baseW);
+
+          setModalView('progress');
+          document.getElementById('saveProgressLabel').textContent = 'Sampling palette...';
+          document.getElementById('saveProgressFill').style.width = '4%';
+
+          const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+          const ctx = cv.getContext('2d', { willReadFrequently: true });
+
+          // Sample start, middle, end frames for adaptive Median-Cut 256-color palette
+          const samples = [];
+          for (const frac of [0, 0.5, 0.85]) {
+            renderCompositeCardFrame(ctx, W, H, state, frac * loopSec, state.anim.enabled, state.anim.intensity, state.anim.speed, loopSec);
+            const d = ctx.getImageData(0, 0, W, H).data;
+            for (let p = 0; p < d.length; p += 16) {
+              samples.push((d[p] << 16) | (d[p + 1] << 8) | d[p + 2]);
+            }
+          }
+          const palette = buildMedianCutPalette(samples, 256);
+          const nearest = createColorLUT(palette);
+          const encoder = new InlineGifEncoder(W, H, palette);
+          const indexed = new Uint8Array(W * H);
+
+          for (let i = 0; i < totalFrames; i++) {
+            if (token !== state.saveModal.cancelToken) return;
+            const tSec = (i / totalFrames) * loopSec;
+            renderCompositeCardFrame(ctx, W, H, state, tSec, state.anim.enabled, state.anim.intensity, state.anim.speed, loopSec);
+            const d = ctx.getImageData(0, 0, W, H).data;
+            for (let p = 0, q = 0; p < d.length; p += 4, q++) {
+              indexed[q] = nearest(d[p], d[p + 1], d[p + 2]);
+            }
+            encoder.addFrame(indexed, delayMs);
+            const pct = Math.round(((i + 1) / totalFrames) * 100);
+            document.getElementById('saveProgressLabel').textContent = `Encoding GIF frame ${i + 1} / ${totalFrames}...`;
+            document.getElementById('saveProgressFill').style.width = `${pct}%`;
+            await new Promise((r) => setTimeout(r, 0));
+          }
+
+          if (token !== state.saveModal.cancelToken) return;
+          const gifBytes = encoder.finish();
+          const blob = new Blob([gifBytes], { type: 'image/gif' });
+          const dataUrl = `data:image/gif;base64,${uint8ToBase64(gifBytes)}`;
+          state.saveModal = { ...state.saveModal, width: W, height: H, blob, dataUrl, mime: 'image/gif', filename: `${baseName}-animated.gif`, metaText: `${totalFrames}f • ${loopSec.toFixed(1)}s` };
+          document.getElementById('savePreviewImg').src = dataUrl;
+          document.getElementById('saveLongPressHint').innerHTML = '<strong>iPhone / Android tip:</strong> Long-press the animated GIF above and tap <strong>Save Image</strong> to keep the animation moving!';
+          setModalView('img');
+          updateSaveDiagnostics();
+          return;
+        }
+
+        if (fmt === 'video') {
+          if (typeof MediaRecorder === 'undefined') {
+            setModalView('fallback');
+            document.getElementById('saveFallbackMsg').innerHTML = '<strong>Video recording unavailable</strong> in this browser. Please switch to <strong>Animated GIF</strong> for full animation support!';
+            updateSaveDiagnostics('Unsupported');
+            return;
+          }
+          const mimes = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+          const chosenMime = mimes.find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || '';
+          const ext = chosenMime.includes('mp4') ? 'mp4' : 'webm';
+          const [W, H] = getDimsForRatio(state.studio.ratio, 720);
+          const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+          const ctx = cv.getContext('2d');
+
+          setModalView('progress');
+          document.getElementById('saveProgressLabel').textContent = 'Recording HD 30fps loop (4s)...';
+          document.getElementById('saveProgressFill').style.width = '10%';
+
+          const stream = cv.captureStream(30);
+          const chunks = [];
+          const rec = new MediaRecorder(stream, chosenMime ? { mimeType: chosenMime, videoBitsPerSecond: 2500000 } : undefined);
+          rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+          const donePromise = new Promise((res) => { rec.onstop = res; });
+          rec.start();
+
+          const durMs = 4000, start = performance.now();
+          while (performance.now() - start < durMs) {
+            if (token !== state.saveModal.cancelToken) { try { rec.stop(); } catch (e) {} return; }
+            const el = performance.now() - start;
+            renderCompositeCardFrame(ctx, W, H, state, el / 1000, state.anim.enabled, state.anim.intensity, state.anim.speed, 4.0);
+            document.getElementById('saveProgressFill').style.width = `${Math.min(100, Math.round((el / durMs) * 100))}%`;
+            await new Promise((r) => setTimeout(r, 33));
+          }
+          rec.stop();
+          await donePromise;
+          if (token !== state.saveModal.cancelToken) return;
+
+          const finalMime = chosenMime || 'video/webm';
+          const blob = new Blob(chunks, { type: finalMime });
+          const vUrl = URL.createObjectURL(blob);
+          state.saveModal = { ...state.saveModal, width: W, height: H, blob, dataUrl: vUrl, mime: finalMime, filename: `${baseName}.${ext}`, metaText: '4.0s • 30fps HD' };
+          const vid = document.getElementById('savePreviewVideo');
+          vid.src = vUrl;
+          document.getElementById('saveLongPressHint').innerHTML = '<strong>Tip:</strong> Tap <strong>Share / Save to Photos</strong> or <strong>Download File</strong> to save your HD video.';
+          setModalView('video');
+          updateSaveDiagnostics();
+        }
+      }
+
+      function openSaveModal(preferredFmt) {
+        const fmt = preferredFmt || (state.anim.enabled ? 'gif' : 'png');
+        document.getElementById('saveModal').classList.add('open');
+        generateSaveFormat(fmt);
+      }
+
+      /* ==================== TEXT / CODE MODAL ==================== */
+      function openTextModal({ title, content, filename, mime, previewHtml = '', showImport = false }) {
+        state.textModal = { filename, mime };
+        document.getElementById('textExportTitle').textContent = title;
+        document.getElementById('textExportArea').value = content;
+        document.getElementById('textExportPreview').innerHTML = previewHtml;
+        document.getElementById('btnTextModalImport').style.display = showImport ? 'inline-flex' : 'none';
+        document.getElementById('textExportModal').classList.add('open');
+      }
+
+      /* ==================== UI SYNC & TABS ==================== */
+      function switchTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === `tab-${tab}`));
+        document.querySelectorAll('.nav-tab, .mob-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+        if (tab === 'svgs') renderSvgGallery();
+        if (tab === 'themes') renderExplorer();
+        if (tab === 'collage') renderCollage();
+        if (tab === 'vault') renderVault();
+        if (tab === 'studio') { resizeLiveCanvas(); syncStudioUI(); }
+      }
+
+      function populateStaticSelects() {
+        document.getElementById('studioCategory').innerHTML = CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        document.getElementById('studioCategory').value = state.studio.category;
+        const mOpts = `<option value="auto">Auto-Detect (Recommended)</option>` + MOTIF_KEYS.map((k) => `<option value="${k}">${esc(MOTIF_LIBRARY[k].name)}</option>`).join('');
+        document.getElementById('studioMotifOverride').innerHTML = mOpts;
+        document.getElementById('evMotif').innerHTML = mOpts;
+        document.getElementById('evCategory').innerHTML = CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        document.getElementById('vaultCategoryFilter').innerHTML = `<option value="All">All Categories</option>` + CATEGORIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+        document.getElementById('occasionPresetChips').innerHTML = QUICK_OCCASIONS.map((p) => `<button type="button" class="chip" data-preset-cat="${esc(p.cat)}" data-preset-title="${esc(p.title)}">${esc(p.label)}</button>`).join('');
+        document.getElementById('magicQuickChips').innerHTML = QUICK_OCCASIONS.slice(0, 10).map((p) => `<button type="button" class="chip" data-magic-chip="${esc(p.title)}">${esc(p.label)}</button>`).join('');
+      }
+
+      function syncStudioUI() {
+        const theme = ALL_THEMES.find((x) => x.id === state.themeId) || ALL_THEMES[0];
+        const mk = resolveMotifKey(state.studio.occasion, state.studio.category, state.studio.motifOverride);
+        const motif = MOTIF_LIBRARY[mk];
+        document.getElementById('studioMotifMini').innerHTML = getMotifSVG(mk, 'mini_');
+        document.getElementById('studioMotifLabel').textContent = motif.name;
+        document.getElementById('studioMotifHint').textContent = state.studio.motifOverride === 'auto' ? `Auto • Anim: ${motif.anim}` : 'Manual override';
+        if (state.anim.autoDetect) {
+          state.anim.primary = motif.anim;
+          document.getElementById('animPrimary').value = motif.anim;
+        }
+        const frame = document.getElementById('cardFrame');
+        frame.classList.toggle('ratio-1-1', state.studio.ratio === '1:1');
+        frame.classList.toggle('ratio-16-9', state.studio.ratio === '16:9');
+        document.getElementById('activeThemeTitle').textContent = state.studio.syncPalette ? `${motif.name} Palette` : theme.name;
+        document.getElementById('activeThemeMeta').textContent = `${state.studio.category} • ${motif.name} • ${state.anim.enabled ? 'Animated' : 'Static'}`;
+        document.getElementById('studioPhotoModeBadge').textContent = state.studio.useCollage && state.collage.img ? 'Collage' : state.studio.photoImg ? 'Photo' : 'None';
+        document.getElementById('studioMessage').value = state.studio.message;
+        if (liveCtx) renderCompositeCardFrame(liveCtx, liveW, liveH, state, liveT, state.anim.enabled, state.anim.intensity, state.anim.speed, 2.4);
+      }
+
+      /* ==================== SVG GALLERY & 720 THEMES ==================== */
+      function renderSvgGallery() {
+        const items = MOTIF_KEYS.map((k) => MOTIF_LIBRARY[k]).filter((m) => state.svgGallery.filter === 'All' || m.group === state.svgGallery.filter);
+        document.getElementById('svgGalleryGrid').innerHTML = items.map((m) => `
+          <div class="svg-card">
+            <div class="svg-stage ${state.svgGallery.darkBg ? '' : 'light'}">${getMotifSVG(m.key, 'gal_' + m.key + '_')}</div>
+            <div class="svg-meta">
+              <div class="space-between"><strong style="font-size:13.5px;">${esc(m.name)}</strong><span class="badge ${m.key==='diwali'?'badge-diwali':m.group==='Festivals'?'badge-fest':'badge-core'}">${esc(m.badge)}</span></div>
+              <div class="muted" style="font-size:11px;">${esc(m.keywords)}</div>
+              <div class="flex-wrap" style="margin-top:auto;padding-top:6px;">
+                <button type="button" class="btn-xs btn-primary" data-svg-use="${m.key}">Apply</button>
+                <button type="button" class="btn-xs" data-svg-code="${m.key}">Copy / .svg</button>
+              </div>
+            </div>
+          </div>`).join('');
+      }
+
+      function renderExplorer() {
+        document.getElementById('themeCatPills').innerHTML = ['All', ...CATEGORIES].map((c) => `<button type="button" class="chip ${state.explorer.category===c?'active':''}" data-exp-cat="${esc(c)}">${esc(c)}</button>`).join('');
+        const q = state.explorer.search.trim().toLowerCase();
+        const list = ALL_THEMES.filter((t) =>
+          (state.explorer.category === 'All' || t.category === state.explorer.category) &&
+          (!state.explorer.onlyFavs || state.favThemes.includes(t.id)) &&
+          (!q || `${t.name} ${t.category} ${t.texName}`.toLowerCase().includes(q))
+        );
+        const pages = Math.max(1, Math.ceil(list.length / state.explorer.perPage));
+        state.explorer.page = Math.min(state.explorer.page, pages);
+        const slice = list.slice((state.explorer.page - 1) * state.explorer.perPage, state.explorer.page * state.explorer.perPage);
+        const activeMk = resolveMotifKey(state.studio.occasion, state.studio.category, state.studio.motifOverride);
+        document.getElementById('themesGrid').innerHTML = slice.map((t) => {
+          const mk = state.explorer.useActiveMotif ? activeMk : resolveMotifKey('', t.category, 'auto');
+          const fav = state.favThemes.includes(t.id);
+          return `<div class="theme-tile" data-apply-theme="${t.id}">
+            <button type="button" class="theme-fav-btn" data-fav-theme="${t.id}">${fav ? '★' : '☆'}</button>
+            <div class="theme-swatch" style="background:linear-gradient(145deg,${t.bg1},${t.bg2});color:${t.text};">
+              <div class="t-svg">${getMotifSVG(mk, 'th_' + t.id + '_')}</div>
+              <div style="font-weight:700;font-size:12px;">${esc(t.name)}</div>
+            </div>
+            <div class="theme-meta"><div style="font-weight:700;">${esc(t.category)}</div><div class="muted" style="font-size:11px;">${esc(t.texName)}</div></div>
+          </div>`;
+        }).join('') || '<div class="panel muted">No themes match your filter.</div>';
+        document.getElementById('themesPageInfo').textContent = `Page ${state.explorer.page} of ${pages} • ${list.length} themes`;
+        document.getElementById('btnThemesPrev').disabled = state.explorer.page <= 1;
+        document.getElementById('btnThemesNext').disabled = state.explorer.page >= pages;
+      }
+
+      /* ==================== COLLAGE BUILDER ==================== */
+      function loadSampleCollage() {
+        state.collage.photos = [['#e11d48','#fb923c','Joy'],['#4338ca','#38bdf8','Trips'],['#059669','#fde047','Smiles'],['#9333ea','#ec4899','Party'],['#0f766e','#2dd4bf','Love'],['#b45309','#facc15','Gold']].map(([c1,c2,txt]) => {
+          const c = document.createElement('canvas'); c.width = 400; c.height = 300;
+          const x = c.getContext('2d'); const g = x.createLinearGradient(0,0,400,300); g.addColorStop(0,c1); g.addColorStop(1,c2);
+          x.fillStyle = g; x.fillRect(0,0,400,300); x.fillStyle = '#fff'; x.font = 'bold 42px sans-serif'; x.textAlign = 'center'; x.fillText(txt, 200, 165);
+          return { url: c.toDataURL('image/png'), rot: 0 };
+        });
+      }
+      async function renderCollage() {
+        document.getElementById('collageCount').textContent = state.collage.photos.length;
+        document.getElementById('collageThumbTray').innerHTML = state.collage.photos.map((p,i)=>`<div class="thumb-item"><img src="${p.url}" style="transform:rotate(${p.rot}deg);" alt="P${i+1}"/><div class="thumb-actions"><button type="button" data-col-mv="${i}:-1">‹</button><button type="button" data-col-mv="${i}:1">›</button><button type="button" data-col-rot="${i}">↻</button><button type="button" data-col-del="${i}">×</button></div></div>`).join('');
+        const cv = document.getElementById('collageCanvas'); const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height;
+        ctx.fillStyle = state.collage.borderColor; ctx.fillRect(0,0,W,H);
+        if (!state.collage.photos.length) {
+          ctx.fillStyle = '#64748b'; ctx.font = 'bold 24px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('Upload photos or click "Try Sample Collage"', W/2, H/2);
+          state.collage.dataUrl = null; state.collage.img = null; return;
+        }
+        const g = state.collage.gap, p = state.collage.border, ih = H - p*2 - (state.collage.showCaption ? 46 : 0), iw = W - p*2;
+        const lay = state.collage.layout;
+        let boxes = [[p,p,(iw-g)/2,(ih-g)/2],[p+(iw+g)/2,p,(iw-g)/2,(ih-g)/2],[p,p+(ih+g)/2,(iw-g)/2,(ih-g)/2],[p+(iw+g)/2,p+(ih+g)/2,(iw-g)/2,(ih-g)/2]];
+        if (lay === 'single') boxes = [[p,p,iw,ih]];
+        else if (lay === 'split-v') boxes = [[p,p,(iw-g)/2,ih],[p+(iw+g)/2,p,(iw-g)/2,ih]];
+        else if (lay === 'split-h') boxes = [[p,p,iw,(ih-g)/2],[p,p+(ih+g)/2,iw,(ih-g)/2]];
+        else if (lay === 'trio') boxes = [[p,p,(iw-g)/2,ih],[p+(iw+g)/2,p,(iw-g)/2,(ih-g)/2],[p+(iw+g)/2,p+(ih+g)/2,(iw-g)/2,(ih-g)/2]];
+        else if (lay === 'mosaic-5') boxes = [[p,p,(iw-g)/2,(ih-g)/2],[p+(iw+g)/2,p,(iw-g)/2,(ih-g)/2],[p,p+(ih+g)/2,(iw-g*2)/3,(ih-g)/2],[p+(iw-g*2)/3+g,p+(ih+g)/2,(iw-g*2)/3,(ih-g)/2],[p+((iw-g*2)/3+g)*2,p+(ih+g)/2,(iw-g*2)/3,(ih-g)/2]];
+        else if (lay === 'grid-6') { boxes=[]; const bw=(iw-g*2)/3, bh=(ih-g)/2; for(let r=0;r<2;r++) for(let c=0;c<3;c++) boxes.push([p+c*(bw+g),p+r*(bh+g),bw,bh]); }
+        else if (lay === 'polaroid') boxes = [[50,40,250,240],[320,30,250,240],[590,46,250,240],[150,310,250,240],[470,300,250,240]];
+        else if (lay === 'filmstrip') { const cnt = Math.min(4, state.collage.photos.length); const bh=(ih-g*(cnt-1))/cnt; boxes = Array.from({length:cnt},(_,i)=>[p,p+i*(bh+g),iw,bh]); }
+        const imgs = await Promise.all(state.collage.photos.slice(0, boxes.length).map((ph) => loadImage(ph.url)));
+        boxes.forEach((b,i) => { if (!imgs[i]) return; ctx.save(); ctx.translate(b[0]+b[2]/2, b[1]+b[3]/2); ctx.rotate((state.collage.photos[i].rot||0)*Math.PI/180); ctx.drawImage(imgs[i],-b[2]/2,-b[3]/2,b[2],b[3]); ctx.restore(); });
+        if (state.collage.showCaption && state.collage.caption) {
+          ctx.fillStyle = ['#0f172a','#b45309','#be123c'].includes(state.collage.borderColor) ? '#fff' : '#0f172a';
+          ctx.font = 'bold 26px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(state.collage.caption, W/2, H-16);
+        }
+        state.collage.dataUrl = cv.toDataURL('image/png');
+        state.collage.img = await loadImage(state.collage.dataUrl);
+      }
+
+      /* ==================== DATES VAULT & AUTO QUEUE ==================== */
+      function getDaysUntil(ds) {
+        const p = String(ds||'').split('-').map(Number); if (p.length!==3||p.some(isNaN)) return 9999;
+        const now = new Date(), td = new Date(now.getFullYear(),now.getMonth(),now.getDate());
+        let t = new Date(td.getFullYear(),p[1]-1,p[2]); if (t < td) t = new Date(td.getFullYear()+1,p[1]-1,p[2]);
+        return Math.round((t-td)/86400000);
+      }
+      function getMilestoneText(ds, cat) {
+        const p = String(ds||'').split('-').map(Number); if (p.length!==3||p[0]<1900||p[0]>2025) return '';
+        const age = new Date().getFullYear() - p[0];
+        if (age <= 0) return '';
+        return cat === 'Birthdays' ? `Turns ${age}` : cat === 'Anniversary' ? `${age}th Year` : '';
+      }
+      function renderVault() {
+        const v = state.vault.view;
+        document.getElementById('vaultListWrap').classList.toggle('hidden', v!=='list');
+        document.getElementById('vaultCalWrap').classList.toggle('hidden', v!=='calendar');
+        document.getElementById('vaultQueueWrap').classList.toggle('hidden', v!=='queue');
+        document.getElementById('btnVaultListView').classList.toggle('btn-primary', v==='list');
+        document.getElementById('btnVaultCalView').classList.toggle('btn-primary', v==='calendar');
+        document.getElementById('btnVaultQueueView').classList.toggle('btn-primary', v==='queue');
+        const q = state.vault.search.trim().toLowerCase();
+        const filtered = state.vault.events.filter((e)=>(state.vault.category==='All'||e.category===state.vault.category)&&(!q||`${e.name} ${e.occasion}`.toLowerCase().includes(q))).sort((a,b)=>getDaysUntil(a.date)-getDaysUntil(b.date));
+        document.getElementById('vaultListWrap').innerHTML = filtered.map((ev) => {
+          const d = getDaysUntil(ev.date), mk = resolveMotifKey(ev.occasion, ev.category, ev.motif||'auto'), ms = getMilestoneText(ev.date, ev.category);
+          return `<div class="panel">
+            <div class="space-between" style="margin-bottom:6px;">
+              <span class="badge ${d===0?'badge-today':d<=7?'badge-soon':''}">${d===0?'Today!':d===1?'Tomorrow':`In ${d} days`}</span>
+              <span class="badge">${esc(MOTIF_LIBRARY[mk].name)}</span>
+            </div>
+            <div style="font-weight:800;">${esc(ev.occasion)} ${ms ? `<span class="badge badge-core">${esc(ms)}</span>` : ''}</div>
+            <div class="muted" style="margin:3px 0 10px;">To: <strong>${esc(ev.name)}</strong> • ${esc(ev.date)}</div>
+            <div class="flex-wrap">
+              <button type="button" class="btn-xs btn-primary" data-ev-card="${ev.id}">Open Card</button>
+              <button type="button" class="btn-xs" data-ev-ics="${ev.id}">.ics</button>
+              <button type="button" class="btn-xs btn-emerald" data-ev-wa="${ev.id}">WA</button>
+              <button type="button" class="btn-xs" data-ev-del="${ev.id}">Del</button>
+            </div>
+          </div>`;
+        }).join('');
+        if (v==='calendar') renderCalendar();
+        if (v==='queue') renderQueue();
+      }
+      function renderCalendar() {
+        const y=state.vault.calYear, m=state.vault.calMonth;
+        document.getElementById('calMonthLabel').textContent = new Date(y,m,1).toLocaleString('en',{month:'long',year:'numeric'});
+        const fd=new Date(y,m,1).getDay(), dim=new Date(y,m+1,0).getDate();
+        let html='<div></div>'.repeat(fd);
+        for(let d=1;d<=dim;d++){
+          const evs=state.vault.events.filter(e=>Number((e.date||'').split('-')[1])-1===m && Number((e.date||'').split('-')[2])===d);
+          html+=`<button type="button" class="cal-day ${d===state.vault.selectedDay?'selected':''}" data-cal-day="${d}"><span style="font-weight:700;font-size:12px;">${d}</span><span class="cal-dots">${evs.map(()=>'<span class="cal-dot"></span>').join('')}</span></button>`;
+        }
+        document.getElementById('calGrid').innerHTML=html;
+        const sel=state.vault.events.filter(e=>Number((e.date||'').split('-')[1])-1===m && Number((e.date||'').split('-')[2])===state.vault.selectedDay);
+        document.getElementById('calSelectedLabel').textContent=`${new Date(y,m,state.vault.selectedDay).toDateString()} (${sel.length})`;
+        document.getElementById('calSelectedEvents').innerHTML=sel.map(ev=>`<div class="panel" style="padding:10px;"><strong>${esc(ev.occasion)}</strong> — ${esc(ev.name)}</div>`).join('')||'<div class="muted">No occasions.</div>';
+      }
+      function renderQueue() {
+        const items=state.vault.events.filter(e=>getDaysUntil(e.date)<=state.vault.queueDays).sort((a,b)=>getDaysUntil(a.date)-getDaysUntil(b.date));
+        document.getElementById('queueGrid').innerHTML=items.map((ev, idx)=>{
+          const mk=resolveMotifKey(ev.occasion,ev.category,ev.motif||'auto'), m=MOTIF_LIBRARY[mk];
+          const t = ALL_THEMES[(idx * 7) % ALL_THEMES.length];
+          return `<div class="panel" style="padding:0;overflow:hidden;">
+            <div style="background:linear-gradient(145deg,${m.palette.bg1},${m.palette.bg2});color:${m.palette.text};padding:14px;text-align:center;">
+              <div style="width:54px;height:54px;margin:0 auto;">${getMotifSVG(mk,'q_'+ev.id+'_')}</div>
+              <div style="font-weight:800;">${esc(ev.occasion)}</div>
+              <div style="font-size:11px;color:${m.palette.accent};">To ${esc(ev.name)} • In ${getDaysUntil(ev.date)} days • ${esc(t.name)}</div>
+            </div>
+            <div style="padding:10px;" class="flex-wrap">
+              <button type="button" class="btn-xs btn-primary" data-ev-card="${ev.id}">Open Animated</button>
+              <button type="button" class="btn-xs" data-ev-ics="${ev.id}">.ics</button>
+            </div>
+          </div>`;
+        }).join('')||'<div class="panel muted">No upcoming occasions in this window.</div>';
+      }
+      function buildIcsString(list) {
+        const pad=(n)=>String(n).padStart(2,'0');
+        const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WishCraft Studio//EN'];
+        list.forEach(ev=>{
+          const p=(ev.date||'').split('-').map(Number); if(p.length!==3) return;
+          const now=new Date(); let yr=now.getFullYear();
+          if(new Date(yr,p[1]-1,p[2])<new Date(yr,now.getMonth(),now.getDate())) yr++;
+          lines.push('BEGIN:VEVENT',`UID:${ev.id}@wishcraft`,`DTSTART;VALUE=DATE:${yr}${pad(p[1])}${pad(p[2])}`,`SUMMARY:${ev.occasion} - ${ev.name}`,'RRULE:FREQ=YEARLY','BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${ev.occasion}`,'TRIGGER:-P1D','END:VALARM','END:VEVENT');
+        });
+        lines.push('END:VCALENDAR');
+        return lines.join('\r\n');
+      }
+
+      /* ==================== EVENT WIRING ==================== */
+      document.getElementById('brandHomeBtn').addEventListener('click', () => switchTab('studio'));
+      document.querySelectorAll('.nav-tab, .mob-tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      document.getElementById('headerAddDateBtn').addEventListener('click', () => {
+        document.getElementById('evEditId').value = '';
+        document.getElementById('evName').value = state.studio.to;
+        document.getElementById('evCategory').value = state.studio.category;
+        document.getElementById('evOccasion').value = state.studio.occasion;
+        document.getElementById('evDate').value = new Date().toISOString().slice(0,10);
+        document.getElementById('evMotif').value = state.studio.motifOverride;
+        document.getElementById('eventModal').classList.add('open');
+      });
+
+      // Studio Inputs
+      document.getElementById('occasionPresetChips').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-preset-title]'); if (!b) return;
+        state.studio.category = b.dataset.presetCat; state.studio.occasion = b.dataset.presetTitle; state.studio.motifOverride = 'auto';
+        document.getElementById('studioCategory').value = state.studio.category;
+        document.getElementById('studioOccasion').value = state.studio.occasion;
+        document.getElementById('studioMotifOverride').value = 'auto';
+        const mk = resolveMotifKey(state.studio.occasion, state.studio.category, 'auto');
+        state.studio.message = buildWishMessage(mk, state.studio.occasion, state.studio.to, state.studio.milestone, state.studio.tone);
+        syncStudioUI(); toast(`Switched to ${MOTIF_LIBRARY[mk].name}`, 'success');
+      });
+      document.getElementById('studioCategory').addEventListener('change', (e) => { state.studio.category = e.target.value; syncStudioUI(); });
+      document.getElementById('studioOccasion').addEventListener('input', (e) => { state.studio.occasion = e.target.value; syncStudioUI(); });
+      document.getElementById('studioMotifOverride').addEventListener('change', (e) => { state.studio.motifOverride = e.target.value; syncStudioUI(); });
+      document.getElementById('btnResetMotifAuto').addEventListener('click', () => { state.studio.motifOverride = 'auto'; document.getElementById('studioMotifOverride').value = 'auto'; syncStudioUI(); });
+      document.getElementById('syncPaletteToggle').addEventListener('change', (e) => { state.studio.syncPalette = e.target.checked; syncStudioUI(); });
+      document.getElementById('studioTo').addEventListener('input', (e) => { state.studio.to = e.target.value; syncStudioUI(); });
+      document.getElementById('studioFrom').addEventListener('input', (e) => { state.studio.from = e.target.value; syncStudioUI(); });
+      document.getElementById('studioMilestone').addEventListener('input', (e) => { state.studio.milestone = e.target.value; syncStudioUI(); });
+      document.getElementById('studioDate').addEventListener('change', (e) => { state.studio.date = e.target.value; });
+      document.getElementById('studioTone').addEventListener('change', (e) => { state.studio.tone = e.target.value; });
+      document.getElementById('studioMessage').addEventListener('input', (e) => { state.studio.message = e.target.value; syncStudioUI(); });
+      document.getElementById('btnAutoWish').addEventListener('click', () => {
+        const mk = resolveMotifKey(state.studio.occasion, state.studio.category, state.studio.motifOverride);
+        state.studio.message = buildWishMessage(mk, state.studio.occasion, state.studio.to, state.studio.milestone, state.studio.tone);
+        syncStudioUI(); toast('Wish generated!', 'success');
+      });
+      document.querySelectorAll('.ratio-btn').forEach((b) => b.addEventListener('click', () => {
+        state.studio.ratio = b.dataset.ratio;
+        document.querySelectorAll('.ratio-btn').forEach((x) => x.classList.toggle('btn-primary', x === b));
+        syncStudioUI(); setTimeout(resizeLiveCanvas, 60);
+      }));
+      document.getElementById('btnToggleShimmer').addEventListener('click', (e) => {
+        state.studio.shimmer = !state.studio.shimmer; e.currentTarget.textContent = `Shimmer: ${state.studio.shimmer ? 'ON' : 'OFF'}`; syncStudioUI();
+      });
+      document.getElementById('btnPrevTheme').addEventListener('click', () => { const i = ALL_THEMES.findIndex(t=>t.id===state.themeId); state.themeId = ALL_THEMES[(i-1+ALL_THEMES.length)%ALL_THEMES.length].id; state.studio.syncPalette=false; document.getElementById('syncPaletteToggle').checked=false; syncStudioUI(); });
+      document.getElementById('btnNextTheme').addEventListener('click', () => { const i = ALL_THEMES.findIndex(t=>t.id===state.themeId); state.themeId = ALL_THEMES[(i+1)%ALL_THEMES.length].id; state.studio.syncPalette=false; document.getElementById('syncPaletteToggle').checked=false; syncStudioUI(); });
+      document.getElementById('btnRandomThemeTop').addEventListener('click', () => { state.themeId = ALL_THEMES[Math.floor(Math.random()*ALL_THEMES.length)].id; state.studio.syncPalette=false; document.getElementById('syncPaletteToggle').checked=false; syncStudioUI(); });
+
+      document.getElementById('studioPhotoInput').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = async (ev) => {
+          state.studio.photoDataUrl = ev.target.result;
+          state.studio.photoImg = await loadImage(ev.target.result);
+          state.studio.useCollage = false; syncStudioUI(); toast('Photo added!', 'success');
+        }; r.readAsDataURL(f);
+      });
+      document.getElementById('studioPhotoFrame').addEventListener('change', (e) => { state.studio.photoFrame = e.target.value; syncStudioUI(); });
+      document.getElementById('btnRemoveStudioPhoto').addEventListener('click', () => { state.studio.photoDataUrl = null; state.studio.photoImg = null; state.studio.useCollage = false; syncStudioUI(); });
+      document.getElementById('btnOpenCollageFromStudio').addEventListener('click', () => switchTab('collage'));
+
+      document.getElementById('animEnabled').addEventListener('change', (e) => { state.anim.enabled = e.target.checked; syncStudioUI(); });
+      document.getElementById('animAutoDetect').addEventListener('change', (e) => { state.anim.autoDetect = e.target.checked; syncStudioUI(); });
+      document.getElementById('animPrimary').addEventListener('change', (e) => { state.anim.autoDetect = false; document.getElementById('animAutoDetect').checked = false; state.anim.primary = e.target.value; syncStudioUI(); });
+      document.getElementById('animIntensity').addEventListener('input', (e) => { state.anim.intensity = Number(e.target.value); document.getElementById('animIntensityVal').textContent = `${state.anim.intensity.toFixed(1)}x`; });
+      document.getElementById('animSpeed').addEventListener('input', (e) => { state.anim.speed = Number(e.target.value); document.getElementById('animSpeedVal').textContent = `${state.anim.speed.toFixed(1)}x`; });
+      document.getElementById('btnAnimPlayPause').addEventListener('click', (e) => { state.anim.playing = !state.anim.playing; e.currentTarget.textContent = state.anim.playing ? 'Pause' : 'Play'; });
+      document.getElementById('btnAnimReplay').addEventListener('click', () => { liveT = 0; state.anim.playing = true; document.getElementById('btnAnimPlayPause').textContent = 'Pause'; });
+      document.getElementById('btnAnimCombo').addEventListener('click', (e) => { state.anim.combo = !state.anim.combo; e.currentTarget.textContent = `Sparkle: ${state.anim.combo ? 'ON' : 'Off'}`; });
+
+      // Quick Save Strip + Primary Save
+      document.getElementById('btnQuickSaveGif').addEventListener('click', () => openSaveModal('gif'));
+      document.getElementById('btnQuickSaveVideo').addEventListener('click', () => openSaveModal('video'));
+      document.getElementById('btnQuickSavePng').addEventListener('click', () => openSaveModal('png'));
+      document.getElementById('btnSaveShareCard').addEventListener('click', () => openSaveModal());
+      document.getElementById('btnExportSvg').addEventListener('click', () => {
+        const mk = resolveMotifKey(state.studio.occasion, state.studio.category, state.studio.motifOverride);
+        const svg = getMotifSVG(mk, mk + '_');
+        openTextModal({ title: `${MOTIF_LIBRARY[mk].name} — Static SVG`, content: svg, filename: `wishcraft-${mk}.svg`, mime: 'image/svg+xml;charset=utf-8', previewHtml: `<div style="width:96px;height:96px;">${svg}</div>` });
+      });
+      document.getElementById('btnShareWhatsapp').addEventListener('click', () => window.open(`https://wa.me/?text=${encodeURIComponent(`${state.studio.occasion}!\n${state.studio.message}\n— ${state.studio.from}`)}`, '_blank'));
+      document.getElementById('btnCopyWish').addEventListener('click', () => copyText(`${state.studio.occasion}\nTo: ${state.studio.to}\n\n${state.studio.message}\n\nWith love, ${state.studio.from}`, 'Wish copied!'));
+      document.getElementById('btnSaveToVault').addEventListener('click', () => document.getElementById('headerAddDateBtn').click());
+
+      // #saveModal Controls
+      document.getElementById('btnCloseSaveModal').addEventListener('click', () => { state.saveModal.cancelToken++; document.getElementById('saveModal').classList.remove('open'); });
+      document.getElementById('btnCancelEncode').addEventListener('click', () => { state.saveModal.cancelToken++; setModalView('fallback'); document.getElementById('saveFallbackMsg').textContent = 'Encoding canceled.'; });
+      document.getElementById('saveFormatTabs').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-fmt]'); if (!b) return;
+        generateSaveFormat(b.dataset.fmt);
+      });
+      document.getElementById('gifQualityWrap').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-gif-q]'); if (!b) return;
+        state.saveModal.gifQuality = b.dataset.gifQ;
+        document.querySelectorAll('#gifQualityWrap .chip').forEach((c) => c.classList.toggle('active', c === b));
+        generateSaveFormat('gif');
+      });
+      document.getElementById('pngBakeAnim').addEventListener('change', (e) => {
+        state.saveModal.bakeAnimPng = e.target.checked;
+        if (state.saveModal.format === 'png') generateSaveFormat('png');
+      });
+      document.getElementById('btnSaveNativeShare').addEventListener('click', async () => {
+        try {
+          const { blob, filename } = state.saveModal;
+          if (!blob) return;
+          const file = new File([blob], filename, { type: blob.type });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: state.studio.occasion, text: state.studio.message });
+            toast('Shared / Saved!', 'success');
+          } else toast('Native share unavailable here. Long-press the preview above!', 'warn');
+        } catch (err) {
+          if (err && err.name !== 'AbortError') toast(`Share error: ${err.message}`, 'error');
+        }
+      });
+      document.getElementById('btnSaveDirectDl').addEventListener('click', () => {
+        if (!state.saveModal.blob) return;
+        triggerDelayedBlobDownload(state.saveModal.blob, state.saveModal.filename);
+        toast(`Downloading ${state.saveModal.filename}...`, 'success');
+      });
+      document.getElementById('btnSaveCopyTip').addEventListener('click', () => {
+        copyText('iPhone/Android: Long-press the animated GIF preview and tap "Save Image" to keep the animation moving on WhatsApp & Photos!', 'Help tip copied!');
+      });
+      document.getElementById('btnSaveOpenTab').addEventListener('click', () => {
+        const w = window.open();
+        if (!w) return toast('Popup blocked. Long-press the preview above.', 'warn');
+        if (state.saveModal.format === 'video') {
+          w.document.write(`<title>${esc(state.saveModal.filename)}</title><body style="margin:0;background:#0f172a;display:flex;justify-content:center;align-items:center;min-height:100vh;"><video src="${state.saveModal.dataUrl}" autoplay loop muted controls style="max-width:100%;height:auto;"></video></body>`);
+        } else {
+          w.document.write(`<title>${esc(state.saveModal.filename)}</title><body style="margin:0;background:#0f172a;display:flex;justify-content:center;align-items:center;min-height:100vh;"><img src="${state.saveModal.dataUrl}" style="max-width:100%;height:auto;"/></body>`);
+        }
+        w.document.close();
+      });
+
+      // Text / Code Modal
+      document.getElementById('btnCloseTextModal').addEventListener('click', () => document.getElementById('textExportModal').classList.remove('open'));
+      document.getElementById('btnTextModalCopy').addEventListener('click', () => copyText(document.getElementById('textExportArea').value, 'Copied!'));
+      document.getElementById('btnTextModalDownload').addEventListener('click', () => {
+        const blob = new Blob([document.getElementById('textExportArea').value], { type: state.textModal.mime });
+        triggerDelayedBlobDownload(blob, state.textModal.filename);
+        toast(`Downloading ${state.textModal.filename}`, 'success');
+      });
+      document.getElementById('btnTextModalImport').addEventListener('click', () => {
+        try {
+          const parsed = JSON.parse(document.getElementById('textExportArea').value);
+          if (!Array.isArray(parsed)) throw new Error('JSON must be an array.');
+          state.vault.events = parsed; safeStorage.set('wc_v5_events', parsed); renderVault();
+          document.getElementById('textExportModal').classList.remove('open'); toast('Vault imported!', 'success');
+        } catch (err) { toast(`Import failed: ${err.message}`, 'error'); }
+      });
+
+      // SVG Gallery
+      document.getElementById('svgFilterPills').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-svg-filter]'); if (!b) return;
+        state.svgGallery.filter = b.dataset.svgFilter;
+        document.querySelectorAll('#svgFilterPills .chip').forEach(c=>c.classList.toggle('active', c===b));
+        renderSvgGallery();
+      });
+      document.getElementById('btnSvgBgToggle').addEventListener('click', (e) => { state.svgGallery.darkBg = !state.svgGallery.darkBg; e.currentTarget.textContent = `BG: ${state.svgGallery.darkBg?'Dark':'Light'}`; renderSvgGallery(); });
+      document.getElementById('svgGalleryGrid').addEventListener('click', (e) => {
+        const u = e.target.closest('[data-svg-use]');
+        if (u) { const k = u.dataset.svgUse; state.studio.motifOverride = k; document.getElementById('studioMotifOverride').value = k; state.studio.occasion = k==='christmas'?'Merry Christmas':k==='eid'?'Eid Mubarak':`Happy ${MOTIF_LIBRARY[k].name.split(' ')[0]}`; document.getElementById('studioOccasion').value = state.studio.occasion; state.studio.message = buildWishMessage(k, state.studio.occasion, state.studio.to, state.studio.milestone, state.studio.tone); switchTab('studio'); return; }
+        const c = e.target.closest('[data-svg-code]');
+        if (c) { const k = c.dataset.svgCode; const svg = getMotifSVG(k, k+'_'); openTextModal({ title: `${MOTIF_LIBRARY[k].name} — SVG`, content: svg, filename: `wishcraft-${k}.svg`, mime: 'image/svg+xml;charset=utf-8', previewHtml: `<div style="width:96px;height:96px;">${svg}</div>` }); }
+      });
+
+      // 720 Themes
+      document.getElementById('themeCatPills').addEventListener('click', (e) => { const b = e.target.closest('[data-exp-cat]'); if (!b) return; state.explorer.category = b.dataset.expCat; state.explorer.page = 1; renderExplorer(); });
+      document.getElementById('themeSearchInput').addEventListener('input', (e) => { state.explorer.search = e.target.value; state.explorer.page = 1; renderExplorer(); });
+      document.getElementById('explorerOnlyFavs').addEventListener('change', (e) => { state.explorer.onlyFavs = e.target.checked; state.explorer.page = 1; renderExplorer(); });
+      document.getElementById('explorerUseActiveMotif').addEventListener('change', (e) => { state.explorer.useActiveMotif = e.target.checked; renderExplorer(); });
+      document.getElementById('btnThemesPrev').addEventListener('click', () => { state.explorer.page = Math.max(1, state.explorer.page-1); renderExplorer(); });
+      document.getElementById('btnThemesNext').addEventListener('click', () => { state.explorer.page++; renderExplorer(); });
+      document.getElementById('themesGrid').addEventListener('click', (e) => {
+        const fav = e.target.closest('[data-fav-theme]');
+        if (fav) {
+          e.stopPropagation();
+          const id = fav.dataset.favTheme;
+          if (state.favThemes.includes(id)) state.favThemes = state.favThemes.filter(x => x !== id);
+          else state.favThemes.push(id);
+          safeStorage.set('wc_v5_favs', state.favThemes); renderExplorer(); return;
+        }
+        const t = e.target.closest('[data-apply-theme]'); if (!t) return;
+        state.themeId = t.dataset.applyTheme; state.studio.syncPalette = false; document.getElementById('syncPaletteToggle').checked = false;
+        switchTab('studio'); toast('Theme applied!');
+      });
+
+      // Collage
+      document.getElementById('collageFileInput').addEventListener('change', (e) => {
+        Promise.all(Array.from(e.target.files||[]).map(f=>new Promise(res=>{const r=new FileReader();r.onload=ev=>res(ev.target.result);r.readAsDataURL(f);}))).then(urls=>{ urls.forEach(u=>state.collage.photos.push({url:u,rot:0})); renderCollage(); });
+      });
+      document.getElementById('btnSampleCollage').addEventListener('click', () => { loadSampleCollage(); renderCollage(); toast('Sample collage ready!', 'success'); });
+      document.getElementById('btnClearCollage').addEventListener('click', () => { state.collage.photos=[]; renderCollage(); });
+      document.getElementById('collageLayoutSelect').addEventListener('change', (e) => { state.collage.layout=e.target.value; renderCollage(); });
+      document.getElementById('collageGap').addEventListener('input', (e) => { state.collage.gap=Number(e.target.value); renderCollage(); });
+      document.getElementById('collageBorder').addEventListener('input', (e) => { state.collage.border=Number(e.target.value); renderCollage(); });
+      document.getElementById('collageRadius').addEventListener('input', (e) => { state.collage.radius=Number(e.target.value); renderCollage(); });
+      document.getElementById('collageShowCaption').addEventListener('change', (e) => { state.collage.showCaption=e.target.checked; renderCollage(); });
+      document.getElementById('collageCaptionInput').addEventListener('input', (e) => { state.collage.caption=e.target.value; renderCollage(); });
+      document.getElementById('collageSwatches').addEventListener('click', (e) => { const sw=e.target.closest('.color-swatch'); if(!sw)return; state.collage.borderColor=sw.dataset.color; document.querySelectorAll('#collageSwatches .color-swatch').forEach(x=>x.classList.toggle('active',x===sw)); renderCollage(); });
+      document.getElementById('collageThumbTray').addEventListener('click', (e) => {
+        const mv=e.target.closest('[data-col-mv]'); if(mv){const[i,d]=mv.dataset.colMv.split(':').map(Number);const n=i+d;if(n>=0&&n<state.collage.photos.length){[state.collage.photos[i],state.collage.photos[n]]=[state.collage.photos[n],state.collage.photos[i]];renderCollage();}return;}
+        const rt=e.target.closest('[data-col-rot]'); if(rt){const i=Number(rt.dataset.colRot);state.collage.photos[i].rot=(state.collage.photos[i].rot+90)%360;renderCollage();return;}
+        const dl=e.target.closest('[data-col-del]'); if(dl){state.collage.photos.splice(Number(dl.dataset.colDel),1);renderCollage();}
+      });
+      document.getElementById('btnUseCollageInStudio').addEventListener('click', async () => { if(!state.collage.photos.length) loadSampleCollage(); await renderCollage(); state.studio.useCollage=true; switchTab('studio'); toast('Collage applied!', 'success'); });
+      document.getElementById('btnSaveShareCollage').addEventListener('click', async () => { if(!state.collage.photos.length) loadSampleCollage(); await renderCollage(); state.studio.useCollage=true; openSaveModal('gif'); });
+
+      // Magic Snap
+      document.getElementById('magicQuickChips').addEventListener('click', (e) => { const b=e.target.closest('[data-magic-chip]'); if(b) document.getElementById('magicPrompt').value=b.dataset.magicChip; });
+      document.getElementById('magicFileInput').addEventListener('change', (e) => {
+        Promise.all(Array.from(e.target.files||[]).map(f=>new Promise(res=>{const r=new FileReader();r.onload=ev=>res(ev.target.result);r.readAsDataURL(f);}))).then(urls=>{
+          state.magic.photos.push(...urls);
+          document.getElementById('magicStrip').innerHTML=state.magic.photos.map(u=>`<div class="thumb-item" style="width:76px;"><img src="${u}" style="height:54px;" alt="S"/></div>`).join('');
+        });
+      });
+      document.getElementById('btnMagicStartCam').addEventListener('click', async () => {
+        try {
+          if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) return toast('Camera unavailable. Use Upload / Take Photo!', 'warn');
+          const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.magic.facing } });
+          state.magic.stream = s; const v = document.getElementById('magicVideo'); v.srcObject = s; v.classList.remove('hidden'); document.getElementById('magicCamPlaceholder').classList.add('hidden');
+        } catch(err) { toast(`Camera unavailable: ${err.message}.`, 'warn'); }
+      });
+      document.getElementById('btnMagicStopCam').addEventListener('click', () => {
+        if(state.magic.stream) state.magic.stream.getTracks().forEach(t=>t.stop());
+        state.magic.stream=null; document.getElementById('magicVideo').classList.add('hidden'); document.getElementById('magicCamPlaceholder').classList.remove('hidden');
+      });
+      document.getElementById('btnMagicFlipCam').addEventListener('click', () => { state.magic.facing=state.magic.facing==='user'?'environment':'user'; });
+      document.getElementById('btnMagicSnap3s').addEventListener('click', async () => {
+        const v=document.getElementById('magicVideo'); if(!state.magic.stream||!v.videoWidth) return toast('Start camera or upload a photo first.', 'warn');
+        const cd=document.getElementById('magicCountdown'); cd.style.display='flex';
+        for(let n=3;n>0;n--){cd.textContent=n; await new Promise(r=>setTimeout(r,700));}
+        cd.style.display='none';
+        const fl=document.getElementById('magicFlash'); fl.style.opacity='0.9'; setTimeout(()=>fl.style.opacity='0',180);
+        const c=document.createElement('canvas'); c.width=v.videoWidth; c.height=v.videoHeight; c.getContext('2d').drawImage(v,0,0);
+        state.magic.photos.push(c.toDataURL('image/jpeg',0.88));
+        document.getElementById('magicStrip').innerHTML=state.magic.photos.map(u=>`<div class="thumb-item" style="width:76px;"><img src="${u}" style="height:54px;" alt="S"/></div>`).join('');
+        toast('Photo captured!', 'success');
+      });
+      async function runMagicCreate(andGif) {
+        const prompt=document.getElementById('magicPrompt').value.trim();
+        const mk=resolveMotifKey(prompt,'Festivals','auto');
+        const toM=prompt.match(/(?:to|for)\s+([A-Za-z& ]+?)(?:\s+from|$)/i);
+        const fromM=prompt.match(/from\s+([A-Za-z& ]+)$/i);
+        state.studio.occasion=prompt||MOTIF_LIBRARY[mk].name;
+        state.studio.to=toM?toM[1].trim():'Friend';
+        state.studio.from=fromM?fromM[1].trim():state.studio.from;
+        state.studio.motifOverride='auto';
+        state.studio.message=buildWishMessage(mk,state.studio.occasion,state.studio.to,'','Warm');
+        if(state.magic.photos.length===1){
+          state.studio.photoDataUrl=state.magic.photos[0];
+          state.studio.photoImg=await loadImage(state.magic.photos[0]);
+          state.studio.useCollage=false;
+        } else if(state.magic.photos.length>1){
+          state.collage.photos=state.magic.photos.map(u=>({url:u,rot:0}));
+          await renderCollage(); state.studio.useCollage=true;
+        }
+        document.getElementById('studioOccasion').value=state.studio.occasion;
+        document.getElementById('studioTo').value=state.studio.to;
+        document.getElementById('studioFrom').value=state.studio.from;
+        switchTab('studio');
+        if(andGif) openSaveModal('gif');
+      }
+      document.getElementById('btnMagicCreateCard').addEventListener('click', () => runMagicCreate(false));
+      document.getElementById('btnMagicCreateAndGif').addEventListener('click', () => runMagicCreate(true));
+
+      // Vault
+      document.getElementById('btnVaultAdd').addEventListener('click', () => document.getElementById('headerAddDateBtn').click());
+      document.getElementById('btnVaultNotif').addEventListener('click', () => {
+        if (!('Notification' in window)) return toast('Browser notifications unsupported here.', 'warn');
+        Notification.requestPermission().then((p) => toast(`Notifications: ${p}`, p === 'granted' ? 'success' : 'warn'));
+      });
+      document.getElementById('btnCloseEventModal').addEventListener('click', () => document.getElementById('eventModal').classList.remove('open'));
+      document.getElementById('btnCancelEventModal').addEventListener('click', () => document.getElementById('eventModal').classList.remove('open'));
+      document.getElementById('eventForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.vault.events.push({ id:'ev-'+Date.now(), name:document.getElementById('evName').value.trim(), relation:document.getElementById('evRelation').value.trim(), category:document.getElementById('evCategory').value, occasion:document.getElementById('evOccasion').value.trim(), date:document.getElementById('evDate').value, motif:document.getElementById('evMotif').value, notes:document.getElementById('evNotes').value.trim() });
+        safeStorage.set('wc_v5_events', state.vault.events); document.getElementById('eventModal').classList.remove('open'); renderVault(); toast('Occasion saved!', 'success');
+      });
+      document.getElementById('vaultSearch').addEventListener('input', (e) => { state.vault.search=e.target.value; renderVault(); });
+      document.getElementById('vaultCategoryFilter').addEventListener('change', (e) => { state.vault.category=e.target.value; renderVault(); });
+      document.getElementById('btnVaultListView').addEventListener('click', () => { state.vault.view='list'; renderVault(); });
+      document.getElementById('btnVaultCalView').addEventListener('click', () => { state.vault.view='calendar'; renderVault(); });
+      document.getElementById('btnVaultQueueView').addEventListener('click', () => { state.vault.view='queue'; renderVault(); });
+      document.getElementById('btnCalPrev').addEventListener('click', () => { state.vault.calMonth--; if(state.vault.calMonth<0){state.vault.calMonth=11;state.vault.calYear--;} renderCalendar(); });
+      document.getElementById('btnCalNext').addEventListener('click', () => { state.vault.calMonth++; if(state.vault.calMonth>11){state.vault.calMonth=0;state.vault.calYear++;} renderCalendar(); });
+      document.getElementById('calGrid').addEventListener('click', (e) => { const b=e.target.closest('[data-cal-day]'); if(b){state.vault.selectedDay=Number(b.dataset.calDay);renderCalendar();} });
+      document.getElementById('queueWindowPills').addEventListener('click', (e) => { const b=e.target.closest('[data-days]'); if(!b)return; state.vault.queueDays=Number(b.dataset.days); document.querySelectorAll('#queueWindowPills .chip').forEach(c=>c.classList.toggle('active',c===b)); renderQueue(); });
+      document.getElementById('btnQueueExportAllIcs').addEventListener('click', () => openTextModal({ title: 'All Reminders (.ics)', content: buildIcsString(state.vault.events), filename: 'WishCraft-Reminders.ics', mime: 'text/calendar;charset=utf-8' }));
+      document.getElementById('btnVaultJsonModal').addEventListener('click', () => openTextModal({ title: 'Vault JSON Backup / Import', content: JSON.stringify(state.vault.events, null, 2), filename: 'WishCraft-Vault.json', mime: 'application/json', showImport: true }));
+
+      const handleVaultClick = (e) => {
+        const c=e.target.closest('[data-ev-card]');
+        if(c){ const ev=state.vault.events.find(x=>x.id===c.dataset.evCard); if(!ev)return; state.studio.category=ev.category; state.studio.occasion=ev.occasion; state.studio.to=ev.name; state.studio.motifOverride=ev.motif||'auto'; const mk=resolveMotifKey(ev.occasion,ev.category,state.studio.motifOverride); state.studio.message=buildWishMessage(mk,ev.occasion,ev.name,getMilestoneText(ev.date,ev.category),'Warm'); document.getElementById('studioCategory').value=ev.category; document.getElementById('studioOccasion').value=ev.occasion; document.getElementById('studioTo').value=ev.name; document.getElementById('studioMotifOverride').value=state.studio.motifOverride; switchTab('studio'); return; }
+        const i=e.target.closest('[data-ev-ics]'); if(i){ const ev=state.vault.events.find(x=>x.id===i.dataset.evIcs); if(ev) openTextModal({ title:`Reminder: ${ev.occasion}`, content:buildIcsString([ev]), filename:`WishCraft-${ev.name}.ics`, mime:'text/calendar;charset=utf-8' }); return; }
+        const w=e.target.closest('[data-ev-wa]'); if(w){ const ev=state.vault.events.find(x=>x.id===w.dataset.evWa); if(ev) window.open(`https://wa.me/?text=${encodeURIComponent(`${ev.occasion}, ${ev.name}!`)}`,'_blank'); return; }
+        const d=e.target.closest('[data-ev-del]'); if(d){ state.vault.events=state.vault.events.filter(x=>x.id!==d.dataset.evDel); safeStorage.set('wc_v5_events',state.vault.events); renderVault(); }
+      };
+      document.getElementById('vaultListWrap').addEventListener('click', handleVaultClick);
+      document.getElementById('queueGrid').addEventListener('click', handleVaultClick);
+
+      window.addEventListener('resize', resizeLiveCanvas);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          state.saveModal.cancelToken++;
+          document.getElementById('saveModal').classList.remove('open');
+          document.getElementById('textExportModal').classList.remove('open');
+          document.getElementById('eventModal').classList.remove('open');
+        }
+      });
+
+      /* ==================== INIT ==================== */
+      populateStaticSelects();
+      resizeLiveCanvas();
+      syncStudioUI();
+      requestAnimationFrame(animLoop);
+    });
+  </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then((reg) => console.log('WishCraft SW registered:', reg.scope))
+        .catch((err) => console.warn('WishCraft SW registration failed:', err));
+    });
+  }
+  </script>
+</body>
+</html>
