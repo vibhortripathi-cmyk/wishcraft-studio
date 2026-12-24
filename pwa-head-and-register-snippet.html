@@ -1,0 +1,25 @@
+<!-- Paste these tags inside <head> of your index.html (renamed from wishcraft-studio.html) -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#5b21b6">
+
+<!-- iOS Home Screen Support (prevents plain letter icon on iPhone/iPad) -->
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WishCraft">
+
+<!-- Favicons -->
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+
+<!-- Paste this just before </body> in index.html to register sw.js -->
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' })
+        .then((reg) => console.log('WishCraft SW registered:', reg.scope))
+        .catch((err) => console.warn('WishCraft SW registration failed:', err));
+    });
+  }
+</script>
